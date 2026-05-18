@@ -1,6 +1,7 @@
 import * as runtime from "react/jsx-runtime";
 import { evaluate } from "@mdx-js/mdx";
 import { useMDXComponents } from "@/mdx-components";
+import remarkGfm from "remark-gfm";
 
 interface MdxContentProps {
   readonly content: string;
@@ -18,6 +19,7 @@ interface MdxModule {
 export async function MdxContent({ content }: MdxContentProps) {
   const mdxModule = await evaluate(content, {
     ...runtime,
+    remarkPlugins: [remarkGfm],
     useMDXComponents: () => useMDXComponents({}),
   }) as MdxModule;
   const Content = mdxModule.default;
