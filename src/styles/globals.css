@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #1a1a1a;
+}
+
+@theme inline {
+  --color-primary: #2e68fb;
+  --color-primary-pressed: #2659cc;
+  --color-primary-deep: #1e4fa0;
+  --color-brand-navy: #0f1a3d;
+  --color-brand-navy-deep: #0a1230;
+  --color-brand-navy-mid: #1a2d5e;
+  --color-link-blue: #2564eb;
+  --color-link-blue-pressed: #1d4ed8;
+
+  --color-brand-pink: #e25582;
+  --color-brand-pink-deep: #c94070;
+  --color-brand-orange: #d97706;
+  --color-brand-orange-deep: #b45309;
+  --color-brand-purple: #7c3aed;
+  --color-brand-purple-300: #c4b5fd;
+  --color-brand-purple-800: #5b21b6;
+  --color-brand-teal: #0d9488;
+  --color-brand-green: #16a34a;
+  --color-brand-yellow: #fbbf24;
+  --color-brand-brown: #92400e;
+
+  --color-card-tint-peach: #fde8d8;
+  --color-card-tint-rose: #f9dfe2;
+  --color-card-tint-mint: #d4edda;
+  --color-card-tint-lavender: #e8e0f0;
+  --color-card-tint-sky: #d6e9f8;
+  --color-card-tint-yellow: #fef3c7;
+  --color-card-tint-yellow-bold: #fde047;
+  --color-card-tint-cream: #fdf6e3;
+  --color-card-tint-gray: #f3f4f6;
+
+  --color-canvas: #ffffff;
+  --color-surface: #f7f7f5;
+  --color-surface-soft: #f9f9f7;
+  --color-hairline: #e3e3e0;
+  --color-hairline-soft: #ebebea;
+  --color-hairline-strong: #d1d1ce;
+
+  --color-ink-deep: #000000;
+  --color-ink: #1a1a1a;
+  --color-charcoal: #37352f;
+  --color-slate: #6b7280;
+  --color-steel: #9ca3af;
+  --color-stone: #78716c;
+  --color-muted: #b0b0aa;
+  --color-on-dark: #ffffff;
+  --color-on-dark-muted: rgba(255, 255, 255, 0.7);
+  --color-on-primary: #ffffff;
+
+  --color-semantic-success: #16a34a;
+  --color-semantic-warning: #d97706;
+  --color-semantic-error: #dc2626;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+
+  --text-hero-display: 80px;
+  --text-hero-display--line-height: 1.05;
+  --text-hero-display--letter-spacing: -0.025em;
+  --text-hero-display--font-weight: 600;
+  --text-display-lg: 56px;
+  --text-display-lg--line-height: 1.1;
+  --text-display-lg--letter-spacing: -0.01em;
+  --text-display-lg--font-weight: 600;
+  --text-heading-1: 48px;
+  --text-heading-1--line-height: 1.15;
+  --text-heading-1--letter-spacing: -0.005em;
+  --text-heading-1--font-weight: 600;
+  --text-heading-2: 36px;
+  --text-heading-2--line-height: 1.2;
+  --text-heading-2--letter-spacing: -0.005em;
+  --text-heading-2--font-weight: 600;
+  --text-heading-3: 28px;
+  --text-heading-3--line-height: 1.25;
+  --text-heading-3--font-weight: 600;
+  --text-heading-4: 22px;
+  --text-heading-4--line-height: 1.3;
+  --text-heading-4--font-weight: 600;
+  --text-heading-5: 18px;
+  --text-heading-5--line-height: 1.4;
+  --text-heading-5--font-weight: 600;
+  --text-subtitle: 18px;
+  --text-subtitle--line-height: 1.5;
+  --text-subtitle--font-weight: 400;
+  --text-body-md: 16px;
+  --text-body-md--line-height: 1.55;
+  --text-body-md--font-weight: 400;
+  --text-body-md-medium: 16px;
+  --text-body-md-medium--line-height: 1.55;
+  --text-body-md-medium--font-weight: 500;
+  --text-body-sm: 14px;
+  --text-body-sm--line-height: 1.5;
+  --text-body-sm--font-weight: 400;
+  --text-body-sm-medium: 14px;
+  --text-body-sm-medium--line-height: 1.5;
+  --text-body-sm-medium--font-weight: 500;
+  --text-caption-bold: 13px;
+  --text-caption-bold--line-height: 1.4;
+  --text-caption-bold--font-weight: 600;
+  --text-button-md: 14px;
+  --text-button-md--line-height: 1.3;
+  --text-button-md--font-weight: 500;
+
+  --spacing-xxs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-xxl: 48px;
+  --spacing-section: 64px;
+  --spacing-section-lg: 96px;
+  --spacing-hero: 120px;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-xxl: 20px;
+  --radius-xxxl: 24px;
+
+  --shadow-subtle: 0 1px 2px 0 rgba(15, 15, 15, 0.04);
+  --shadow-card: 0 4px 12px 0 rgba(15, 15, 15, 0.08);
+  --shadow-mockup: 0 24px 48px -8px rgba(15, 15, 15, 0.2);
+  --shadow-modal: 0 16px 48px -8px rgba(15, 15, 15, 0.16);
+
+  --font-sans: Inter, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif;
+  --font-mono: JetBrains Mono, Fira Code, ui-monospace, monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}

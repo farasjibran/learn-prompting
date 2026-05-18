@@ -1,0 +1,68 @@
+---
+title: "Template Reuse"
+description: "Membuat prompt reusable agar hasil konsisten dan token tidak terbuang"
+category: token-optimization
+order: 4
+readingTime: 6
+relatedModules: ["fundamentals/04-output-formatting", "token-optimization/01-system-vs-user-prompt", "advanced/03-multi-step-workflows"]
+---
+
+
+## Introduction
+
+Template reuse adalah kebiasaan menyimpan pola prompt yang sering dipakai, lalu mengisi bagian yang berubah. Teknik ini sederhana tetapi berdampak besar. Banyak orang menulis ulang prompt dari nol setiap hari: ringkas meeting, buat email follow-up, analisis feedback, ubah artikel, atau evaluasi proposal. Akibatnya token boros, kualitas tidak konsisten, dan waktu habis untuk merapikan instruksi yang sama.
+
+Template bekerja seperti formulir. Struktur tetap menjaga standar, variabel membuatnya fleksibel. Daripada menulis paragraf panjang setiap kali, Anda cukup mengisi `audiens`, `tujuan`, `data`, `batasan`, dan `format`.
+
+## Concepts
+
+Template yang baik memiliki tiga bagian: instruksi tetap, slot input, dan format output. Instruksi tetap berisi cara kerja. Slot input adalah bagian yang diganti. Format output memastikan hasil mudah dipakai.
+
+Jangan membuat template terlalu umum. Template "buat konten bagus" tidak membantu. Template harus mencerminkan pekerjaan berulang yang nyata, seperti "ringkasan meeting untuk manajer produk" atau "klasifikasi feedback pelanggan SaaS".
+
+Template juga perlu dirawat. Jika prompt sering gagal pada kasus tertentu, perbaiki template, bukan menambal setiap request. Dengan begitu, pembelajaran dari satu kegagalan meningkatkan semua penggunaan berikutnya.
+
+## Examples
+
+<BeforeAfter
+  beforeTokens={132}
+  afterTokens={54}
+  language="text"
+  beforeCode="Tolong buatkan ringkasan meeting ini. Saya ingin hasilnya memuat hal-hal penting yang dibahas, keputusan yang sudah dibuat, tugas berikutnya, siapa yang bertanggung jawab, dan kalau ada hal yang masih belum jelas atau perlu dibahas lagi, tuliskan juga."
+  afterCode="Template: Meeting Summary
+Input: {transkrip}
+Output: 1) keputusan 2) action item: PIC+deadline 3) risiko 4) open questions.
+Batasan: hanya fakta dari transkrip."
+/>
+
+<TokenChart beforeTokens={132} afterTokens={54} />
+
+Versi setelah bisa dipakai berulang. Saat meeting berikutnya, Anda hanya mengganti `{transkrip}`. Format tetap sama sehingga tim lebih mudah membaca semua ringkasan.
+
+<BeforeAfter
+  beforeTokens={119}
+  afterTokens={47}
+  language="text"
+  beforeCode="Saya butuh bantuan menulis email follow-up untuk orang yang sudah ikut demo produk kami tetapi belum memberi keputusan. Email harus sopan, tidak terlalu panjang, dan mengingatkan manfaat produk tanpa terasa memaksa."
+  afterCode="Template: Demo Follow-up
+Variabel: {nama}, {pain_point}, {fitur_relevan}, {jadwal_call}.
+Tulis email <=120 kata: empati, manfaat spesifik, CTA call."
+/>
+
+<TokenChart beforeTokens={119} afterTokens={47} />
+
+Prompt template mengubah kebutuhan berulang menjadi komponen. Setiap email tetap personal karena variabelnya berbeda, tetapi struktur dan kualitas tetap stabil.
+
+## Practical Tips
+
+Mulai dari prompt yang sering Anda ulang minimal tiga kali. Simpan versi terbaiknya. Ganti bagian berubah dengan placeholder seperti `{produk}`, `{audiens}`, `{teks}`, `{tujuan}`, atau `{batasan}`. Beri nama template yang jelas agar mudah ditemukan.
+
+Gunakan template pendek terlebih dahulu. Jika hasil kurang baik, tambahkan satu aturan spesifik, bukan paragraf panjang. Misalnya, tambahkan "jangan gunakan klaim tanpa data" atau "sertakan prioritas P0-P3". Template yang terlalu besar sulit dipahami dan mahal dikirim.
+
+Untuk tim, dokumentasikan kapan template dipakai dan contoh input yang benar. Template yang sama dapat menjadi standar kerja lintas fungsi: support memakai template klasifikasi tiket, marketing memakai template rewrite landing page, product memakai template user research synthesis.
+
+Gabungkan template reuse dengan system prompt. Aturan global seperti bahasa, tone, dan etika dapat disimpan di system prompt. Template cukup berisi pola tugas. Ini mencegah template membengkak.
+
+## Summary
+
+Template reuse mengurangi penulisan ulang, menjaga output konsisten, dan menurunkan token. Buat template untuk pekerjaan berulang, gunakan placeholder, rawat berdasarkan kegagalan nyata, dan pisahkan aturan global dari instruksi tugas.

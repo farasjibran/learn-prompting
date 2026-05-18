@@ -1,0 +1,49 @@
+---
+title: "Apa itu Prompting?"
+description: "Memahami dasar-dasar menulis prompt AI yang efektif"
+category: fundamentals
+order: 1
+readingTime: 5
+relatedModules: ["fundamentals/02-context-setting"]
+---
+
+## Introduction
+
+Prompting adalah cara memberi instruksi kepada AI agar model memahami tujuan, konteks, format jawaban, dan batasan yang harus diikuti. Prompt yang baik tidak sekadar bertanya; prompt mengarahkan model menuju hasil yang bisa dipakai.
+
+Bayangkan AI sebagai rekan kerja cepat yang belum memahami situasi bisnis Anda. Jika instruksi terlalu umum, jawaban akan umum. Jika instruksi jelas, jawaban akan lebih dekat dengan kebutuhan nyata.
+
+## Concepts
+
+Prompt efektif biasanya memiliki empat bagian utama:
+
+1. **Tujuan** — hasil akhir yang Anda butuhkan.
+2. **Konteks** — informasi latar yang memengaruhi jawaban.
+3. **Batasan** — hal yang boleh dan tidak boleh dilakukan.
+4. **Format** — bentuk output yang diharapkan.
+
+### Prompt buruk terlalu luas
+
+Prompt seperti "buatkan strategi marketing" tidak memberi target audiens, produk, kanal, atau ukuran keberhasilan. Model akan mengisi kekosongan dengan asumsi sendiri.
+
+### Prompt baik mengurangi asumsi
+
+Prompt yang baik memberi arah cukup spesifik tanpa membanjiri model dengan informasi yang tidak relevan.
+
+## Examples
+
+<BeforeAfter
+  beforeTokens={74}
+  afterTokens={33}
+  language="text"
+  beforeCode="Tolong buatkan strategi marketing yang bagus untuk produk saya. Jelaskan dengan detail dan berikan semua hal yang perlu saya lakukan supaya produk bisa dikenal banyak orang dan penjualannya meningkat."
+  afterCode="Buat strategi marketing 30 hari untuk aplikasi belajar bahasa Inggris B2C. Target: mahasiswa Indonesia. Format: tabel mingguan berisi kanal, aktivitas, metrik."
+/>
+
+<TokenChart beforeTokens={74} afterTokens={33} />
+
+Versi setelah lebih pendek, tetapi lebih kuat karena memuat produk, audiens, durasi, format, dan metrik. Token berkurang, kualitas instruksi meningkat.
+
+## Summary
+
+Prompting adalah desain instruksi. Mulai dengan tujuan, tambahkan konteks yang relevan, batasi ruang jawaban, lalu minta format output yang jelas. Prinsip ini menjadi fondasi untuk teknik lanjutan seperti role prompting, context setting, dan evaluasi jawaban.

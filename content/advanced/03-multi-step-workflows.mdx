@@ -1,0 +1,74 @@
+---
+title: "Multi-Step Workflows"
+description: "Membagi pekerjaan kompleks menjadi langkah prompt yang terkontrol"
+category: advanced
+order: 3
+readingTime: 8
+relatedModules: ["advanced/01-chain-of-thought", "advanced/02-reasoning-trees", "token-optimization/04-template-reuse"]
+---
+
+
+## Introduction
+
+Multi-step workflow adalah teknik memecah tugas besar menjadi beberapa langkah prompt yang saling terhubung. Daripada meminta AI "buat strategi lengkap, konten, analisis risiko, dan rencana eksekusi" dalam satu prompt, Anda membagi pekerjaan: klarifikasi tujuan, kumpulkan konteks, buat opsi, pilih opsi, hasilkan output final, lalu review.
+
+Teknik ini penting karena prompt besar sering menghasilkan jawaban generik. Model mencoba menyelesaikan semua hal sekaligus, sehingga detail penting hilang. Workflow bertahap membuat setiap fase punya tujuan jelas dan memberi kesempatan untuk koreksi sebelum lanjut.
+
+## Concepts
+
+Workflow yang baik memiliki checkpoint. Setiap checkpoint menghasilkan artefak kecil: daftar asumsi, outline, tabel opsi, draft, atau checklist review. Artefak ini menjadi konteks untuk langkah berikutnya. Dengan begitu, konteks berkembang secara terkontrol, bukan menumpuk tanpa struktur.
+
+Gunakan multi-step untuk tugas bernilai tinggi: strategi bisnis, penulisan dokumen panjang, analisis riset user, debugging kompleks, desain produk, atau migrasi teknis. Untuk tugas kecil, workflow terlalu berat.
+
+Ada dua mode. Mode interaktif meminta AI berhenti setelah tiap langkah dan menunggu konfirmasi. Mode otomatis meminta AI menjalankan semua langkah tetapi menampilkan hasil per tahap. Pilih interaktif jika risiko tinggi atau input belum jelas.
+
+## Examples
+
+<BeforeAfter
+  beforeTokens={152}
+  afterTokens={66}
+  language="text"
+  beforeCode="Tolong buatkan strategi content marketing lengkap untuk produk kami, termasuk target audiens, ide konten, kalender posting, cara mengukur performa, dan contoh caption. Buat semuanya bagus, detail, dan langsung bisa dijalankan oleh tim marketing kecil."
+  afterCode="Workflow content marketing:
+1) tanya 5 info yang kurang
+2) buat 3 strategi angle
+3) pilih rekomendasi
+4) buat kalender 2 minggu
+Berhenti setelah langkah 1."
+/>
+
+<TokenChart beforeTokens={152} afterTokens={66} />
+
+Versi setelah tidak memaksa AI menebak informasi produk. Langkah pertama mengumpulkan data, sehingga strategi berikutnya lebih akurat dan tidak generik.
+
+<BeforeAfter
+  beforeTokens={141}
+  afterTokens={58}
+  language="text"
+  beforeCode="Saya ingin membuat artikel SEO yang bagus dan lengkap tentang password manager untuk bisnis kecil. Tolong riset strukturnya, buat outline, tulis artikelnya, optimasi keyword, dan pastikan hasilnya enak dibaca."
+  afterCode="Workflow artikel SEO:
+Step 1: outline H2/H3 + search intent.
+Step 2: draft per section.
+Step 3: audit keyword/readability.
+Mulai Step 1 saja."
+/>
+
+<TokenChart beforeTokens={141} afterTokens={58} />
+
+Prompt setelah memisahkan perencanaan, penulisan, dan audit. Ini mencegah model menulis artikel panjang sebelum struktur disepakati.
+
+## Practical Tips
+
+Buat workflow dengan kata kerja jelas: ekstrak, klasifikasi, prioritaskan, rancang, tulis, review. Jangan gunakan langkah abstrak seperti "pikirkan" tanpa output. Setiap langkah harus menghasilkan sesuatu yang bisa diperiksa.
+
+Untuk workflow interaktif, gunakan kalimat "berhenti setelah langkah X". Ini mencegah model melanjutkan terlalu jauh. Untuk workflow otomatis, minta ringkasan tiap tahap dan output final terpisah.
+
+Gunakan artefak antar-langkah untuk mengelola token. Setelah langkah riset, ringkas temuan menjadi konteks inti. Jangan membawa seluruh output panjang ke langkah berikutnya jika hanya beberapa keputusan yang dibutuhkan.
+
+Workflow juga mengurangi risiko kesalahan kumulatif. Jika asumsi salah muncul di langkah pertama, Anda bisa memperbaikinya sebelum menjadi draft final. Ini sangat berguna untuk dokumen bisnis, analisis hukum, atau keputusan teknis.
+
+Simpan workflow yang sering dipakai sebagai template. Contoh: `Research → Synthesis → Draft → Review`, `Bug report → Hypothesis → Verification → Fix plan`, atau `Customer feedback → Themes → Priorities → Roadmap input`.
+
+## Summary
+
+Multi-step workflow membuat tugas kompleks lebih terkendali. Pecah pekerjaan menjadi langkah kecil, gunakan checkpoint, berhenti saat perlu konfirmasi, dan bawa hanya konteks penting ke tahap berikutnya. Hasilnya lebih akurat, hemat retry, dan mudah diaudit.

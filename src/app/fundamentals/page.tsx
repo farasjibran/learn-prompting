@@ -1,0 +1,59 @@
+import Link from "next/link";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { getAllModules } from "@/lib/mdx";
+import type { Module } from "@/lib/types";
+
+function getFundamentalsModules(): Module[] {
+  return getAllModules()
+    .filter((m) => m.category === "fundamentals")
+    .sort((a, b) => a.order - b.order);
+}
+
+export default function FundamentalsIndex(): React.JSX.Element {
+  const modules = getFundamentalsModules();
+
+  return (
+    <div className="flex min-h-dvh flex-col bg-canvas">
+      <Navbar />
+
+      <section className="bg-canvas px-xl py-section-lg">
+        <div className="mx-auto max-w-[1280px]">
+          <h1 className="text-heading-1 text-charcoal">Fundamentals</h1>
+          <p className="mt-lg max-w-[600px] text-body-md text-slate">
+            Mulai dari sini. Pelajari dasar-dasar menulis prompt AI yang baik,
+            dari konteks hingga format output.
+          </p>
+
+          <div className="mt-xl grid grid-cols-1 gap-lg md:grid-cols-2">
+            {modules.map((lesson) => (
+              <Link
+                href={`/${lesson.category}/${lesson.slug.split("/")[1] ?? lesson.slug}`}
+                key={lesson.id}
+              >
+                <div className="flex flex-col gap-sm rounded-lg border border-hairline bg-canvas p-xl shadow-subtle transition-shadow hover:shadow-card">
+                  <div className="flex items-center gap-sm">
+                    <span className="rounded-sm bg-card-tint-peach px-xs py-xxs text-caption-bold text-brand-orange-deep">
+                      {String(lesson.order).padStart(2, "0")}
+                    </span>
+                    <span className="text-body-sm text-steel">
+                      {lesson.readingTime} menit baca
+                    </span>
+                  </div>
+                  <h2 className="text-heading-3 text-charcoal">
+                    {lesson.title}
+                  </h2>
+                  <p className="text-body-sm text-slate">
+                    {lesson.description}
+                  </p>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <Footer />
+    </div>
+  );
+}
