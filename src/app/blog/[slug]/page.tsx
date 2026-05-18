@@ -1,0 +1,211 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
+import { MdxContent as MdcContent } from "@/components/mdx/MdxContent";
+import {
+  getAllBlogPosts,
+  getBlogPostBySlug,
+} from "@/lib/blog";
+import { getTableOfContents } from "@/lib/mdx";
+import type { BlogPost, TableOfContentsItem } from "@/lib/types";
+
+interface BlogPostPageProps {
+  readonly params: Promise<{
+    readonly slug: string;
+  }>;
+}
+
+export function generateStaticParams(): Array<{ slug: string }> {
+  return getAllBlogPosts().map((post) => ({
+    slug: post.slug,
+  }));
+}
+
+export async function generateMetadata({
+  params,
+}: BlogPostPageProps): Promise<Metadata> {
+  const { slug } = await params;
+  const post = getBlogPostBySlug(slug);
+
+  if (post === undefined) {
+    return {};
+  }
+
+  return {
+    title: `${post.title} — Learn Prompting`,
+    description: post.description,
+  };
+}
+
+export default async function BlogPostPage({
+  params,
+}: BlogPostPageProps): Promise<React.JSX.Element> {
+  const { slug } = await params;
+  const post = getBlogPostBySlug(slug);
+
+  if (post === undefined) {
+    notFound();
+  }
+
+  const tableOfContents = getTableOfContents(post.content);
+
+  return (
+    <div className="flex min-h-dvh flex-col bg-canvas">
+      <Navbar />
+      <main className="flex-1">
+        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 py-10 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:py-16">
+          <TableOfContents items={tableOfContents} />
+          <article className="mx-auto w-full max-w-3xl">
+            <BlogBackLink />
+            <BlogPostHeader post={post} />
+            <MdcContent content={post.content} />
+          </article>
+        </div>
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+function BlogBackLink(): React.JSX.Element {
+  return (
+    <nav className="mb-6">
+      <Link
+        className="inline-flex items-center gap-1 text-body-sm text-steel transition-colors hover:text-charcoal"
+        href="/blog"
+      >
+        <svg
+          className="size-4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={2}
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M15 19l-7-7 7-7"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+        Blog
+      </Link>
+    </nav>
+  );
+}
+
+function BlogPostHeader({
+  post,
+}: {
+  readonly post: BlogPost;
+}): React.JSX.Element {
+  return (
+    <header className="mb-10 border-b border-hairline pb-8">
+      <p className="mb-4 text-body-sm uppercase tracking-[0.18em] text-steel">
+        {formatDate(post.date)} · {post.readingTime} menit baca · {post.author}
+      </p>
+      <div className="mb-5 flex flex-wrap gap-xs">
+        {post.tags.map((tag) => (
+          <span
+            className="rounded-sm bg-card-tint-mint px-xs py-xxs text-caption-bold text-primary"
+            key={tag}
+          >
+            {tag}
+          </span>
+        ))}
+      </div>
+      <h1 className="text-heading-1 text-charcoal">{post.title}</h1>
+      <p className="mt-5 text-body-lg leading-8 text-slate">
+        {post.description}
+      </p>
+    </header>
+  );
+}
+
+function TableOfContents({
+  items,
+}: {
+  readonly items: readonly TableOfContentsItem[];
+}): React.JSX.Element | null {
+  if (items.length === 0) {
+    return null;
+  }
+
+  return (
+    <aside className="lg:sticky lg:top-8 lg:h-fit">
+      <details className="rounded-sm border border-hairline bg-card-tint-lavender p-4 lg:hidden">
+        <summary className="cursor-pointer text-body-sm font-semibold text-charcoal">
+          Daftar isi
+        </summary>
+        <div className="mt-4 border-b border-hairline pb-4">
+          <TocBackLink />
+        </div>
+        <TocList className="mt-4" items={items} />
+      </details>
+      <nav className="hidden rounded-sm border border-hairline bg-card-tint-lavender p-4 lg:block">
+        <TocBackLink />
+        <div className="my-4 border-b border-hairline" />
+        <p className="mb-4 text-body-sm font-semibold text-charcoal">
+          Daftar isi
+        </p>
+        <TocList items={items} />
+      </nav>
+    </aside>
+  );
+}
+
+function TocBackLink(): React.JSX.Element {
+  return (
+    <Link
+      className="inline-flex items-center gap-1 text-body-sm text-steel transition-colors hover:text-charcoal"
+      href="/blog"
+    >
+      <svg
+        className="size-4"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth={2}
+        viewBox="0 0 24 24"
+      >
+        <path
+          d="M15 19l-7-7 7-7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+      Kembali
+    </Link>
+  );
+}
+
+function TocList({
+  className = "",
+  items,
+}: {
+  readonly className?: string;
+  readonly items: readonly TableOfContentsItem[];
+}): React.JSX.Element {
+  return (
+    <ol className={`${className} space-y-2`}>
+      {items.map((item) => (
+        <li className={item.level === 3 ? "pl-4" : ""} key={item.id}>
+          <a
+            className="block text-body-sm text-steel transition-colors hover:text-charcoal"
+            href={`#${item.id}`}
+          >
+            {item.text}
+          </a>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
+function formatDate(date: string): string {
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  }).format(new Date(date));
+}

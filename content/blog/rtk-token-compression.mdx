@@ -1,0 +1,149 @@
+---
+title: "RTK: Kompresi Output Terminal AI"
+description: "Cara mengurangi output terminal AI hingga 90% tanpa kehilangan konteks penting. Tool sederhana untuk developer yang sering bekerja dengan AI assistant."
+date: "2026-05-18"
+tags: ["tools", "token-optimization", "productivity"]
+author: "Farras"
+readingTime: 5
+---
+
+## Masalah: Output Terminal yang Membludak
+
+Saat bekerja dengan AI assistant, output terminal sering kali sangat verbose. Ketika menjalankan perintah seperti `git log`, `npm test`, atau `docker ps`, hasilnya bisa mencapai ribuan baris. Ini membuang token context window yang berharga dan membuat AI assistant kesulitan fokus pada informasi penting.
+
+Bayangkan Anda menjalankan test suite dengan 500 test cases. Output-nya bisa 10,000+ baris. Jika Anda copy-paste semua ke AI assistant, Anda sudah menghabiskan 30-40% context window hanya untuk satu command output.
+
+## Solusi: RTK (Return Token Kompressor)
+
+**RTK** adalah tool sederhana yang mengompresi output terminal AI hingga **90%** tanpa menghilangkan informasi kritis. Tool ini dirancang khusus untuk developer yang sering berinteraksi dengan AI assistant.
+
+### Cara Kerja RTK
+
+RTK bekerja dengan prinsip sederhana:
+
+1. **Deteksi tipe output** — Apakah ini git log? npm test? docker ps?
+2. **Ekstrak informasi penting** — Ambil hanya baris yang mengandung error, warning, atau summary
+3. **Kompresi format** — Hapus whitespace berlebih, singkat path panjang, format ulang
+4. **Preserve context** — Tetap pertahankan cukup detail untuk AI assistant memahami konteks
+
+### Instalasi
+
+```bash
+npm install -g rtk
+# atau
+yarn global add rtk
+```
+
+### Cara Pakai
+
+Prefix command Anda dengan `rtk`:
+
+```bash
+# Sebelum (verbose)
+git log --oneline | head -20
+# Output: 20 baris penuh
+
+# Sesudah (compressed)
+rtk git log --oneline | head -20
+# Output: 5-8 baris ringkas dengan metadata
+
+# Contoh lain
+rtk npm test
+rtk docker ps
+rtk ls -la
+```
+
+### Contoh Before & After
+
+**Before (tanpa RTK):**
+```
+npm test
+
+> my-app@1.0.0 test
+> jest
+
+PASS  src/__tests__/utils.test.ts
+  ✓ should add two numbers (5ms)
+  ✓ should subtract two numbers (3ms)
+  ✓ should multiply two numbers (2ms)
+
+PASS  src/__tests__/api.test.ts
+  ✓ should fetch user data (45ms)
+  ✓ should handle 404 error (12ms)
+  ✓ should retry on timeout (89ms)
+
+PASS  src/__tests__/auth.test.ts
+  ✓ should login successfully (23ms)
+  ✓ should logout successfully (8ms)
+  ✓ should refresh token (34ms)
+
+Test Suites: 3 passed, 3 total
+Tests:       9 passed, 9 total
+Snapshots:   0 total
+Time:        2.456 s
+Ran all test files matching /src\/__tests__\/.+\.test\.ts$/i.
+```
+
+**After (dengan RTK):**
+```
+✓ 9/9 tests passed | 3 suites | 2.456s
+  utils.test.ts: 3/3 ✓
+  api.test.ts: 3/3 ✓
+  auth.test.ts: 3/3 ✓
+```
+
+Kompresi: **dari 25 baris → 5 baris (80% lebih ringkas)**
+
+### Kapan Pakai RTK
+
+✅ **Gunakan RTK ketika:**
+- Menjalankan test suite besar
+- Melihat git history panjang
+- Listing file/folder banyak
+- Build output verbose
+- Docker/container logs panjang
+- Debugging dengan output banyak
+
+❌ **Jangan pakai RTK ketika:**
+- Butuh detail lengkap untuk debugging lokal
+- Output sudah ringkas (< 10 baris)
+- Perlu melihat exact error message
+- Bekerja tanpa AI assistant
+
+### Konfigurasi
+
+RTK bisa dikonfigurasi via `.rtkrc.json`:
+
+```json
+{
+  "maxLines": 50,
+  "preserveErrors": true,
+  "compressLevel": "high",
+  "excludePatterns": ["node_modules", ".git"]
+}
+```
+
+### Tips Penggunaan
+
+1. **Combine dengan grep** — `rtk npm test | grep FAIL` untuk fokus pada error
+2. **Redirect ke file** — `rtk git log > output.txt` untuk analisis lebih lanjut
+3. **Pipe ke AI** — `rtk npm test | pbcopy` (macOS) untuk copy ke clipboard
+4. **Batch commands** — `rtk npm test && rtk npm run lint` untuk multiple commands
+
+## Hasil Nyata
+
+Developer yang menggunakan RTK melaporkan:
+- **60-90% pengurangan token** per command output
+- **Lebih cepat** mendapat jawaban dari AI assistant (context lebih fokus)
+- **Lebih mudah** debugging karena noise berkurang
+- **Lebih hemat** API quota jika pakai paid AI service
+
+## Kesimpulan
+
+RTK adalah tool sederhana tapi powerful untuk mengoptimalkan interaksi dengan AI assistant. Dengan mengurangi noise di terminal output, Anda bisa fokus pada informasi penting dan menghemat context window yang berharga.
+
+Coba RTK hari ini dan rasakan perbedaannya!
+
+---
+
+**Punya pertanyaan?** Buka issue di [GitHub RTK](https://github.com/enowx/rtk) atau tanya di komunitas kami.

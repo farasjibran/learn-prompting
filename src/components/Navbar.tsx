@@ -15,6 +15,7 @@ const NAVIGATION_LINKS: readonly NavigationLink[] = [
   { href: "/token-optimization", label: "Token Optimization" },
   { href: "/advanced", label: "Advanced" },
   { href: "/templates", label: "Templates" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const SEARCH_INDEX: readonly SearchDocument[] = [
@@ -29,6 +30,7 @@ const SEARCH_INDEX: readonly SearchDocument[] = [
   { title: "Chain of Thought", slug: "/advanced/chain-of-thought", excerpt: "Teknik reasoning step-by-step untuk problem kompleks" },
   { title: "Reasoning Trees", slug: "/advanced/reasoning-trees", excerpt: "Struktur pohon logika untuk analisis mendalam" },
   { title: "Multi-Step Workflows", slug: "/advanced/multi-step-workflows", excerpt: "Workflow prompting multi-langkah" },
+  { title: "RTK: Kompresi Output Terminal AI", slug: "/blog/rtk-token-compression", excerpt: "Cara mengurangi output terminal AI hingga 90% tanpa kehilangan konteks penting" },
 ];
 
 const SEARCH_KEYS: readonly (keyof SearchDocument)[] = ["title", "excerpt"];
