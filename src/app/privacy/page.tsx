@@ -12,8 +12,8 @@ export default function PrivacyPage(): React.JSX.Element {
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
       <Navbar />
-      <main className="mx-auto w-full max-w-[800px] px-xl py-section-lg">
-        <h1 className="text-heading-1 text-charcoal">Privacy Policy</h1>
+      <main className="mx-auto w-full max-w-[800px] px-md py-section md:px-xl md:py-section-lg">
+        <h1 className="text-heading-2 text-charcoal md:text-heading-1">Privacy Policy</h1>
         <p className="mt-md text-body-sm text-steel">
           Terakhir diperbarui: 18 Mei 2026
         </p>

@@ -30,7 +30,7 @@ export function BeforeAfter({
   language = "text",
 }: BeforeAfterProps) {
   return (
-    <section className="my-8 grid gap-4 md:grid-cols-2">
+    <section className="my-5 grid gap-3 md:my-8 md:gap-4 md:grid-cols-2">
       <CodeComparisonPanel
         title="Before"
         code={beforeCode}
@@ -64,19 +64,19 @@ function CodeComparisonPanel({
     : "border-brand-green/30 bg-brand-green/15 text-brand-green";
 
   return (
-    <article className={`${panelToneClass} rounded-sm border border-hairline p-4`}>
-      <div className="mb-3 flex items-center justify-between gap-3">
+    <article className={`${panelToneClass} rounded-sm border border-hairline p-3 md:p-4`}>
+      <div className="mb-2 flex items-center justify-between gap-2 md:mb-3 md:gap-3">
         <div>
-          <h3 className="text-heading-4 text-ink">{title}</h3>
+          <h3 className="text-heading-5 text-ink md:text-heading-4">{title}</h3>
           <span
-            className={`${badgeToneClass} mt-2 inline-flex rounded-xs border px-2 py-1 text-body-sm font-semibold`}
+            className={`${badgeToneClass} mt-1.5 inline-flex rounded-xs border px-2 py-0.5 text-caption-bold md:mt-2 md:px-2 md:py-1 md:text-body-sm`}
           >
             {tokens} tokens
           </span>
         </div>
         <CopyButton code={code} />
       </div>
-      <div className="rounded-xs border border-hairline bg-canvas p-4">
+      <div className="rounded-xs border border-hairline bg-canvas p-2.5 md:p-4">
         <HighlightedCode code={code} language={language} />
       </div>
     </article>

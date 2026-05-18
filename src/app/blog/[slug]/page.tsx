@@ -55,9 +55,9 @@ export default async function BlogPostPage({
     <div className="flex min-h-dvh flex-col bg-canvas">
       <Navbar />
       <main className="flex-1">
-        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 py-10 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:py-16">
+        <div className="mx-auto grid w-full max-w-7xl gap-6 px-md py-8 md:gap-8 md:px-8 md:py-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:py-16">
           <TableOfContents items={tableOfContents} />
-          <article className="mx-auto w-full max-w-3xl">
+          <article className="min-w-0 w-full max-w-3xl mx-auto">
             <BlogBackLink />
             <BlogPostHeader post={post} />
             <MdcContent content={post.content} />
@@ -101,11 +101,11 @@ function BlogPostHeader({
   readonly post: BlogPost;
 }): React.JSX.Element {
   return (
-    <header className="mb-10 border-b border-hairline pb-8">
-      <p className="mb-4 text-body-sm uppercase tracking-[0.18em] text-steel">
+    <header className="mb-8 border-b border-hairline pb-6 md:mb-10 md:pb-8">
+      <p className="mb-3 text-body-sm uppercase tracking-[0.18em] text-steel md:mb-4">
         {formatDate(post.date)} · {post.readingTime} menit baca · {post.author}
       </p>
-      <div className="mb-5 flex flex-wrap gap-xs">
+      <div className="mb-4 flex flex-wrap gap-xs md:mb-5">
         {post.tags.map((tag) => (
           <span
             className="rounded-sm bg-card-tint-mint px-xs py-xxs text-caption-bold text-primary"
@@ -115,8 +115,8 @@ function BlogPostHeader({
           </span>
         ))}
       </div>
-      <h1 className="text-heading-1 text-charcoal">{post.title}</h1>
-      <p className="mt-5 text-body-lg leading-8 text-slate">
+      <h1 className="break-words text-heading-2 text-charcoal md:text-heading-1">{post.title}</h1>
+      <p className="mt-4 break-words text-body-md leading-7 text-slate md:mt-5 md:text-body-lg md:leading-8">
         {post.description}
       </p>
     </header>

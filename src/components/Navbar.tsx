@@ -146,7 +146,7 @@ export function Navbar(): React.JSX.Element {
     <header className="sticky top-0 z-50 border-b border-hairline bg-canvas">
       <nav
         aria-label="Main navigation"
-        className="mx-auto flex h-16 max-w-[1280px] items-center px-xl"
+        className="mx-auto flex h-16 max-w-[1280px] items-center px-md md:px-xl"
       >
         <Link
           aria-label="Learn Prompting home"
@@ -203,7 +203,7 @@ export function Navbar(): React.JSX.Element {
       </nav>
 
       {isMobileMenuOpen && (
-        <div className="border-t border-hairline bg-canvas px-xl py-lg lg:hidden">
+        <div className="border-t border-hairline bg-canvas px-md py-lg md:px-xl lg:hidden">
           <ul className="flex flex-col gap-md">
             {NAVIGATION_LINKS.map((navigationLink) => (
               <li key={navigationLink.href}>

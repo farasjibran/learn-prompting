@@ -20,7 +20,7 @@ export function TokenChart({
   );
 
   return (
-    <section className="my-8 rounded-sm border border-hairline bg-surface-soft p-5">
+    <section className="my-5 rounded-sm border border-hairline bg-surface-soft p-4 md:my-8 md:p-5">
       <div className="mb-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <h3 className="text-heading-4 text-ink">Penghematan Token</h3>
         <span className="w-fit rounded-xs border border-brand-green/30 bg-brand-green/15 px-3 py-1 text-body-sm font-semibold text-brand-green">

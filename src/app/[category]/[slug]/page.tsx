@@ -62,10 +62,10 @@ export default async function ModulePage({ params }: ModulePageProps) {
     <div className="flex min-h-dvh flex-col bg-canvas">
       <Navbar />
       <main className="flex-1">
-        <div className="mx-auto grid w-full max-w-7xl gap-8 px-5 py-10 md:px-8 lg:grid-cols-[240px_minmax(0,1fr)] lg:py-16">
+        <div className="mx-auto grid w-full max-w-7xl gap-6 px-md py-8 md:gap-8 md:px-8 md:py-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:py-16">
           <TableOfContents category={category} items={tableOfContents} />
-          <article className="mx-auto w-full max-w-3xl">
-            <nav className="mb-6">
+          <article className="min-w-0 w-full max-w-3xl mx-auto">
+            <nav className="mb-4">
               <Link
                 className="inline-flex items-center gap-1 text-body-sm text-steel transition-colors hover:text-charcoal"
                 href={`/${category}`}
@@ -76,12 +76,12 @@ export default async function ModulePage({ params }: ModulePageProps) {
                 {formatCategory(learningModule.category)}
               </Link>
             </nav>
-            <header className="mb-10 border-b border-hairline pb-8">
-              <p className="mb-4 text-body-sm uppercase tracking-[0.18em] text-steel">
+            <header className="mb-8 border-b border-hairline pb-6 md:mb-10 md:pb-8">
+              <p className="mb-3 text-body-sm uppercase tracking-[0.18em] text-steel md:mb-4">
               {formatCategory(learningModule.category)} · {learningModule.readingTime} menit baca
             </p>
-            <h1 className="text-heading-1 text-ink">{learningModule.title}</h1>
-            <p className="mt-5 text-body-lg leading-8 text-slate">
+            <h1 className="break-words text-heading-2 text-ink md:text-heading-1">{learningModule.title}</h1>
+            <p className="mt-4 break-words text-body-md leading-7 text-slate md:mt-5 md:text-body-lg md:leading-8">
               {learningModule.description}
             </p>
           </header>

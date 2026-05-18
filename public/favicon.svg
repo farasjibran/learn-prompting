@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+  <rect width="32" height="32" rx="6" fill="#000046"/>
+  <rect x="4" y="4" width="24" height="24" rx="4" fill="#0A0A5C" stroke="#7459E4" stroke-width="1.5"/>
+  <!-- "LP" monogram -->
+  <text x="7" y="22" font-family="Inter, system-ui, sans-serif" font-weight="800" font-size="13" fill="#E8E0FF" letter-spacing="-0.5">LP</text>
+  <!-- Prompt cursor arrow -->
+  <path d="M22 10 L26 14 L22 18" stroke="#7459E4" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line x1="26" y1="14" x2="19" y2="14" stroke="#7459E4" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

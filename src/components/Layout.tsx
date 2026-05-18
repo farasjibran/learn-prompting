@@ -14,7 +14,7 @@ export function Layout({ children }: LayoutProps): React.JSX.Element {
   return (
     <div className="flex min-h-dvh flex-col bg-canvas text-charcoal">
       <Navbar />
-      <main className="mx-auto w-full max-w-[1280px] flex-1 px-xl">
+      <main className="mx-auto w-full max-w-[1280px] flex-1 px-md md:px-xl">
         {children}
       </main>
       <Footer />

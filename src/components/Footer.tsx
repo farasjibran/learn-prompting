@@ -21,9 +21,7 @@ const FOOTER_SECTIONS: readonly FooterSection[] = [
   },
   {
     title: "Resources",
-    links: [
-      { href: "/templates", label: "Templates" },
-    ],
+    links: [{ href: "/templates", label: "Templates" }],
   },
   {
     title: "About",
@@ -47,13 +45,13 @@ const FOOTER_SECTIONS: readonly FooterSection[] = [
  */
 export function Footer(): React.JSX.Element {
   return (
-    <footer className="border-t border-hairline bg-canvas px-xxl py-section">
+    <footer className="border-t border-hairline bg-canvas px-md py-section md:px-xxl">
       <div className="mx-auto max-w-[1280px]">
         <div className="grid grid-cols-1 gap-xl md:grid-cols-2 lg:grid-cols-4">
           {FOOTER_SECTIONS.map((footerSection) => (
             <section
               aria-labelledby={getFooterSectionId(footerSection.title)}
-              className="border-b border-hairline pb-lg md:border-b-0 md:pb-0"
+              className="border-b border-hairline pb-lg md:border-b-0 md:pb-0 last:border-0"
               key={footerSection.title}
             >
               <h2
