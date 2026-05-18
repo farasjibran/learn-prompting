@@ -1,36 +1,86 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Learn Prompting
+
+Interactive educational platform teaching effective prompt engineering — from fundamentals to advanced token optimization. Built with Next.js 15, MDX, and Tailwind CSS 4.
+
+## What This Teaches
+
+| Module | Topics |
+|--------|--------|
+| **Fundamentals** | What is prompting, context setting, instruction clarity, output formatting |
+| **Advanced** | Chain-of-thought, reasoning trees, multi-step workflows |
+| **Token Optimization** | System vs user prompt separation, few-shot compression, context window management, template reuse |
+
+Each module features interactive before/after examples with token savings metrics.
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript 5 (strict)
+- **Styling**: Tailwind CSS 4
+- **Content**: MDX with Shiki syntax highlighting
+- **Search**: Fuse.js (client-side fuzzy search)
+- **Design**: Notion-inspired design system (deep navy hero, purple CTA, pastel cards, Inter-based typography)
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project Structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+├── src/app/              # Next.js App Router pages
+│   ├── [category]/[slug] # Dynamic MDX lesson pages
+│   ├── fundamentals/     # Fundamentals module index
+│   ├── advanced/         # Advanced module index
+│   └── token-optimization/
+├── src/components/       # Reusable UI components
+│   ├── Navbar.tsx
+│   ├── Footer.tsx
+│   ├── Layout.tsx
+│   └── mdx/              # MDX custom components (BeforeAfter, TokenChart, etc.)
+├── content/              # MDX lesson content organized by module
+│   ├── fundamentals/
+│   ├── advanced/
+│   └── token-optimization/
+├── DESIGN.md             # Design system tokens & guidelines
+└── PRD_*.md              # Product requirements document
+```
 
-## Learn More
+## Adding Content
 
-To learn more about Next.js, take a look at the following resources:
+Lessons live in `content/<module>/` as `.mdx` files. Filename convention: `NN-topic-slug.mdx` where `NN` determines lesson order.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Custom MDX components available:
+- `<BeforeAfter>` — side-by-side bad vs good prompt comparison
+- `<TokenChart>` — visual token usage breakdown
+- `<HighlightedCode>` — syntax-highlighted code blocks with copy button
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Design System
 
-## Deploy on Vercel
+See [DESIGN.md](./DESIGN.md) for full color palette, typography scale, and component guidelines. Notion-inspired aesthetic with:
+- Deep navy hero band (`#000046`)
+- Purple primary CTA (`#7459E4`)
+- Pastel card tints (peach, rose, mint, lavender, sky, yellow)
+- Inter font family, 8px button radius, 12px card radius
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Static Pages
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `/about` — Project overview
+- `/contact` — Contact form
+- `/terms` — Terms of service
+- `/privacy` — Privacy policy
+- `/templates` — Reusable prompt templates
+
+## Build & Deploy
+
+```bash
+npm run build    # Production build
+npm run start    # Start production server
+npm run lint     # ESLint check
+```
+
+Deploy via Vercel (recommended) or any Node.js host.
