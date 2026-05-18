@@ -21,6 +21,22 @@ export interface Module extends ModuleFrontmatter {
   readonly content: string;
 }
 
+export interface BlogPostFrontmatter {
+  readonly title: string;
+  readonly description: string;
+  readonly date: string;
+  readonly tags: readonly string[];
+  readonly author: string;
+  readonly readingTime: number;
+  readonly coverImage?: string;
+}
+
+export interface BlogPost extends BlogPostFrontmatter {
+  readonly id: string;
+  readonly slug: string;
+  readonly content: string;
+}
+
 export interface TableOfContentsItem {
   readonly id: string;
   readonly text: string;
