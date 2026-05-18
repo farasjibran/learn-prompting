@@ -10,8 +10,8 @@ export default function ContactPage(): React.JSX.Element {
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
       <Navbar />
-      <main className="mx-auto w-full max-w-[800px] px-xl py-section-lg">
-        <h1 className="text-heading-1 text-charcoal">Contact</h1>
+      <main className="mx-auto w-full max-w-[800px] px-md py-section md:px-xl md:py-section-lg">
+        <h1 className="text-heading-2 text-charcoal md:text-heading-1">Contact</h1>
         <p className="mt-lg text-body-md text-slate">
           Ada pertanyaan, saran, atau ingin berdiskusi tentang prompting? Hubungi
           saya melalui salah satu cara di bawah ini.

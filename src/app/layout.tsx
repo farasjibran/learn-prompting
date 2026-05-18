@@ -6,6 +6,11 @@ export const metadata: Metadata = {
   title: "Learn Prompting — Kuasai Seni Menulis Prompt AI",
   description:
     "Belajar menulis prompt AI yang efektif dari dasar hingga advanced. Optimasi token, teknik prompting, dan template siap pakai.",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    apple: "/favicon.svg",
+  },
+  viewport: "width=device-width, initial-scale=1",
 };
 
 export default function RootLayout({

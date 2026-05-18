@@ -21,13 +21,13 @@ export default async function BlogIndex({
     <div className="flex min-h-dvh flex-col bg-canvas">
       <Navbar />
 
-      <main className="flex-1 bg-canvas px-xl py-section-lg">
+      <main className="flex-1 bg-canvas px-md py-section md:px-xl md:py-section-lg">
         <div className="mx-auto max-w-[1280px]">
           <header>
             <p className="mb-sm text-body-sm uppercase tracking-[0.18em] text-steel">
               Blog
             </p>
-            <h1 className="text-heading-1 text-charcoal">Artikel terbaru</h1>
+            <h1 className="text-heading-2 text-charcoal md:text-heading-1">Artikel terbaru</h1>
             <p className="mt-lg max-w-[600px] text-body-md text-slate">
               Panduan praktis, strategi, dan eksperimen prompt engineering untuk
               membangun workflow AI yang lebih efektif.

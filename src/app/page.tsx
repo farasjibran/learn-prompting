@@ -139,25 +139,25 @@ export default function Home(): React.JSX.Element {
     <div className="flex min-h-dvh flex-col bg-canvas">
       <Navbar />
 
-      <section className="relative overflow-hidden bg-brand-navy px-xl py-hero text-center">
-        <HeroDot className="left-[8%] top-[15%] size-4 bg-brand-pink" />
-        <HeroDot className="right-[12%] top-[20%] size-3 bg-brand-orange" />
-        <HeroDot className="left-[20%] bottom-[25%] size-5 bg-brand-purple" />
-        <HeroDot className="right-[18%] bottom-[30%] size-3 bg-brand-teal" />
-        <HeroDot className="left-[35%] top-[10%] size-2 bg-brand-green" />
-        <HeroDot className="right-[30%] bottom-[15%] size-4 bg-brand-yellow" />
-        <HeroDot className="left-[5%] bottom-[10%] size-3 bg-brand-pink" />
-        <HeroDot className="right-[6%] top-[35%] size-2 bg-brand-teal" />
+      <section className="relative overflow-hidden bg-brand-navy px-md py-section text-center md:px-xl md:py-hero">
+        <HeroDot className="hidden md:block left-[8%] top-[15%] size-4 bg-brand-pink" />
+        <HeroDot className="hidden md:block right-[12%] top-[20%] size-3 bg-brand-orange" />
+        <HeroDot className="hidden md:block left-[20%] bottom-[25%] size-5 bg-brand-purple" />
+        <HeroDot className="hidden md:block right-[18%] bottom-[30%] size-3 bg-brand-teal" />
+        <HeroDot className="hidden md:block left-[35%] top-[10%] size-2 bg-brand-green" />
+        <HeroDot className="hidden md:block right-[30%] bottom-[15%] size-4 bg-brand-yellow" />
+        <HeroDot className="hidden md:block left-[5%] bottom-[10%] size-3 bg-brand-pink" />
+        <HeroDot className="hidden md:block right-[6%] top-[35%] size-2 bg-brand-teal" />
 
-        <div className="relative mx-auto max-w-[800px]">
-          <h1 className="text-hero-display text-on-dark">
+        <div className="relative mx-auto max-w-[800px] px-md md:px-0">
+          <h1 className="text-display-lg text-on-dark md:text-hero-display">
             Kuasai Seni Menulis Prompt AI
           </h1>
-          <p className="mx-auto mt-xl max-w-[600px] text-subtitle text-on-dark-muted">
+          <p className="mx-auto mt-lg max-w-[600px] text-heading-4 text-on-dark-muted md:mt-xl md:text-subtitle">
             Belajar menulis prompt yang efektif, optimasi token, dan dapatkan
             output AI yang lebih baik — dari pemula hingga advanced.
           </p>
-          <div className="mt-xl flex flex-wrap items-center justify-center gap-md">
+          <div className="mt-lg flex flex-col gap-sm px-lg sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-md sm:px-0 md:mt-xl">
             <Link
               className="rounded-md bg-primary px-lg py-sm text-button-md text-on-primary transition-colors hover:bg-primary-pressed"
               href="/fundamentals"
@@ -174,9 +174,9 @@ export default function Home(): React.JSX.Element {
         </div>
       </section>
 
-      <section className="bg-canvas px-xl py-section-lg">
+      <section className="bg-canvas px-md py-section md:px-xl md:py-section-lg">
         <div className="mx-auto max-w-[1280px]">
-          <h2 className="mb-lg text-center text-heading-2 text-charcoal">
+          <h2 className="mb-lg text-center text-heading-3 text-charcoal md:mb-lg md:text-heading-2">
             Kenapa Harus Belajar Prompting?
           </h2>
           <div className="grid grid-cols-1 gap-lg md:grid-cols-2 lg:grid-cols-4">
@@ -187,9 +187,9 @@ export default function Home(): React.JSX.Element {
         </div>
       </section>
 
-      <section className="bg-surface px-xl py-section-lg">
+      <section className="bg-surface px-md py-section md:px-xl md:py-section-lg">
         <div className="mx-auto max-w-[1280px]">
-          <h2 className="mb-sm text-center text-heading-2 text-charcoal">
+          <h2 className="mb-sm text-center text-heading-3 text-charcoal md:mb-sm md:text-heading-2">
             Learning Path
           </h2>
           <p className="mx-auto mb-xl max-w-[600px] text-center text-body-md text-slate">
@@ -211,9 +211,9 @@ export default function Home(): React.JSX.Element {
         </div>
       </section>
 
-      <section className="bg-card-tint-yellow-bold px-xl py-section-lg">
+      <section className="bg-card-tint-yellow-bold px-md py-section md:px-xl md:py-section-lg">
         <div className="mx-auto max-w-[800px] text-center">
-          <h2 className="text-heading-2 text-charcoal">Siap Mulai?</h2>
+          <h2 className="text-heading-3 text-charcoal md:text-heading-2">Siap Mulai?</h2>
           <p className="mx-auto mt-lg max-w-[500px] text-body-md text-charcoal">
             Belajar prompting sekarang dan tingkatkan produktivitas AI kamu.
             Hemat token, hemat biaya, hasil lebih baik.

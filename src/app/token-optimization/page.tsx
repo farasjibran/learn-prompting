@@ -21,9 +21,9 @@ export default function TokenOptimizationIndex(): React.JSX.Element {
   return (
     <div className="flex min-h-dvh flex-col bg-canvas">
       <Navbar />
-      <section className="bg-canvas px-xl py-section-lg">
+      <section className="bg-canvas px-md py-section md:px-xl md:py-section-lg">
         <div className="mx-auto max-w-[1280px]">
-          <h1 className="text-heading-1 text-charcoal">Token Optimization</h1>
+          <h1 className="text-heading-2 text-charcoal md:text-heading-1">Token Optimization</h1>
           <p className="mt-lg max-w-[600px] text-body-md text-slate">
             Teknik mengurangi token input tanpa mengorbankan kualitas output.
             Hemat biaya API hingga 60%.

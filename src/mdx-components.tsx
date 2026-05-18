@@ -13,7 +13,7 @@ export function useMDXComponents(
       return (
         <h2
           id={slugifyHeading(headingText)}
-          className="mt-12 scroll-mt-24 text-heading-2 text-ink"
+          className="mt-10 scroll-mt-20 break-words text-heading-3 text-ink md:mt-12 md:scroll-mt-24 md:text-heading-2"
         >
           {children}
         </h2>
@@ -25,27 +25,61 @@ export function useMDXComponents(
       return (
         <h3
           id={slugifyHeading(headingText)}
-          className="mt-8 scroll-mt-24 text-heading-3 text-ink"
+          className="mt-6 scroll-mt-20 break-words text-heading-4 text-ink md:mt-8 md:scroll-mt-24 md:text-heading-3"
         >
           {children}
         </h3>
       );
     },
     p: ({ children }) => (
-      <p className="my-5 text-body-md leading-8 text-charcoal">{children}</p>
+      <p className="my-4 break-words text-body-sm leading-7 text-charcoal md:my-5 md:text-body-md md:leading-8">{children}</p>
     ),
     ul: ({ children }) => (
-      <ul className="my-5 list-disc space-y-2 pl-6 text-body-md leading-8 text-charcoal">
+      <ul className="my-4 list-disc space-y-2 pl-5 text-body-sm leading-7 text-charcoal md:my-5 md:pl-6 md:text-body-md md:leading-8">
         {children}
       </ul>
     ),
     ol: ({ children }) => (
-      <ol className="my-5 list-decimal space-y-2 pl-6 text-body-md leading-8 text-charcoal">
+      <ol className="my-4 list-decimal space-y-2 pl-5 text-body-sm leading-7 text-charcoal md:my-5 md:pl-6 md:text-body-md md:leading-8">
         {children}
       </ol>
     ),
     strong: ({ children }) => (
       <strong className="font-semibold text-ink">{children}</strong>
+    ),
+    a: ({ children, ...props }) => (
+      <a
+        className="break-words text-primary underline decoration-primary/40 underline-offset-2 transition-colors hover:text-primary-pressed"
+        {...props}
+      >
+        {children}
+      </a>
+    ),
+    code: ({ children }) => (
+      <code className="rounded-xs bg-surface-soft px-1.5 py-0.5 font-mono text-body-sm text-ink">
+        {children}
+      </code>
+    ),
+    pre: ({ children }) => (
+      <div className="my-5 overflow-x-auto rounded-md border border-hairline bg-surface p-4">
+        <pre className="overflow-x-auto whitespace-pre text-body-sm leading-relaxed text-charcoal">{children}</pre>
+      </div>
+    ),
+    table: ({ children }) => (
+      <div className="my-5 overflow-x-auto rounded-md border border-hairline bg-surface">
+        <table className="min-w-full text-left text-body-sm text-charcoal">{children}</table>
+      </div>
+    ),
+    th: ({ children }) => (
+      <th className="border-b border-hairline px-4 py-2.5 font-semibold text-ink">{children}</th>
+    ),
+    td: ({ children }) => (
+      <td className="border-b border-hairline-soft px-4 py-2.5">{children}</td>
+    ),
+    blockquote: ({ children }) => (
+      <blockquote className="my-5 border-l-4 border-primary pl-4 italic text-slate md:pl-5">
+        {children}
+      </blockquote>
     ),
     BeforeAfter,
     TokenChart,

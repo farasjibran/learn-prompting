@@ -21,7 +21,7 @@ export async function HighlightedCode({
 
   return (
     <div
-      className="overflow-x-auto text-body-sm [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:!p-0"
+      className="text-body-sm [&_pre]:!m-0 [&_pre]:!bg-transparent [&_pre]:!p-0 [&_pre]:whitespace-pre-wrap [&_pre]:break-words [&_code]:block"
       dangerouslySetInnerHTML={{ __html: html }}
     />
   );
