@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1a1a2e"/>
+      <stop offset="100%" stop-color="#16213e"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#a855f7"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect x="60" y="60" width="1080" height="510" rx="16" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <text x="600" y="270" font-family="system-ui,-apple-system,sans-serif" font-size="68" font-weight="800" fill="#ffffff" text-anchor="middle">Learn Prompting</text>
+  <rect x="500" y="300" width="200" height="4" rx="2" fill="url(#accent)"/>
+  <text x="600" y="370" font-family="system-ui,-apple-system,sans-serif" font-size="28" fill="rgba(255,255,255,0.65)" text-anchor="middle">Kuasai Seni Menulis Prompt AI</text>
+  <text x="600" y="420" font-family="system-ui,-apple-system,sans-serif" font-size="22" fill="rgba(255,255,255,0.4)" text-anchor="middle">Fundamentals • Advanced • Token Optimization</text>
+  <circle cx="110" cy="800" r="200" fill="rgba(124,58,237,0.08)"/>
+  <circle cx="1090" cy="550" r="150" fill="rgba(168,85,247,0.06)"/>
+  <text x="600" y="540" font-family="system-ui,-apple-system,sans-serif" font-size="18" fill="rgba(255,255,255,0.3)" text-anchor="middle">learnprompting.id</text>
+</svg>

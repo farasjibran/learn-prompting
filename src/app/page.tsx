@@ -1,6 +1,31 @@
-import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Learn Prompting — Kuasai Seni Menulis Prompt AI",
+  description:
+    "Belajar menulis prompt AI yang efektif dari dasar hingga advanced. Optimasi token, teknik prompting, dan template siap pakai.",
+  openGraph: {
+    type: "website",
+    url: "https://learn-prompting-id.netlify.app",
+    title: "Learn Prompting — Kuasai Seni Menulis Prompt AI",
+    description:
+      "Belajar menulis prompt AI yang efektif dari dasar hingga advanced.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Learn Prompting",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "https://learn-prompting-id.netlify.app",
+  },
+};
 
 interface FeatureCardProps {
   readonly emoji: string;
@@ -24,9 +49,7 @@ function FeatureCard({
   tintClass,
 }: FeatureCardProps): React.JSX.Element {
   return (
-    <div
-      className={`rounded-lg p-xxl ${tintClass}`}
-    >
+    <div className={`rounded-lg p-xxl ${tintClass}`}>
       <div className="mb-lg text-[48px] leading-none">{emoji}</div>
       <h3 className="mb-sm text-heading-4 text-charcoal">{title}</h3>
       <p className="text-body-md text-charcoal">{description}</p>
@@ -48,9 +71,7 @@ function LearningPathCard({
           <span className="rounded-sm bg-card-tint-lavender px-xs py-xxs text-caption-bold text-brand-purple-800">
             {tag}
           </span>
-          <span className="text-body-sm text-steel">
-            {moduleCount} modul
-          </span>
+          <span className="text-body-sm text-steel">{moduleCount} modul</span>
         </div>
         <h3 className="text-heading-4 text-charcoal">{title}</h3>
         <p className="text-body-sm text-slate">{description}</p>
@@ -117,11 +138,7 @@ const LEARNING_PATHS: readonly LearningPathCardProps[] = [
   },
 ];
 
-function HeroDot({
-  className,
-}: {
-  className: string;
-}): React.JSX.Element {
+function HeroDot({ className }: { className: string }): React.JSX.Element {
   return (
     <div
       aria-hidden="true"
@@ -213,7 +230,9 @@ export default function Home(): React.JSX.Element {
 
       <section className="bg-card-tint-yellow-bold px-md py-section md:px-xl md:py-section-lg">
         <div className="mx-auto max-w-[800px] text-center">
-          <h2 className="text-heading-3 text-charcoal md:text-heading-2">Siap Mulai?</h2>
+          <h2 className="text-heading-3 text-charcoal md:text-heading-2">
+            Siap Mulai?
+          </h2>
           <p className="mx-auto mt-lg max-w-[500px] text-body-md text-charcoal">
             Belajar prompting sekarang dan tingkatkan produktivitas AI kamu.
             Hemat token, hemat biaya, hasil lebih baik.

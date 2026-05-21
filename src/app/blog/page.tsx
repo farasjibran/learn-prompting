@@ -1,8 +1,33 @@
-import Link from "next/link";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { getAllBlogPosts, getBlogTags } from "@/lib/blog";
 import type { BlogPost } from "@/lib/types";
+import type { Metadata } from "next";
+import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Blog — Learn Prompting",
+  description:
+    "Panduan praktis, strategi, dan eksperimen prompt engineering untuk membangun workflow AI yang lebih efektif.",
+  openGraph: {
+    type: "website",
+    url: "https://learn-prompting-id.netlify.app/blog",
+    title: "Blog — Learn Prompting",
+    description:
+      "Panduan praktis, strategi, dan eksperimen prompt engineering.",
+    images: [
+      {
+        url: "/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Blog — Learn Prompting",
+      },
+    ],
+  },
+  alternates: {
+    canonical: "https://learn-prompting-id.netlify.app/blog",
+  },
+};
 
 interface BlogIndexProps {
   readonly searchParams?: Promise<{
@@ -27,7 +52,9 @@ export default async function BlogIndex({
             <p className="mb-sm text-body-sm uppercase tracking-[0.18em] text-steel">
               Blog
             </p>
-            <h1 className="text-heading-2 text-charcoal md:text-heading-1">Artikel terbaru</h1>
+            <h1 className="text-heading-2 text-charcoal md:text-heading-1">
+              Artikel terbaru
+            </h1>
             <p className="mt-lg max-w-[600px] text-body-md text-slate">
               Panduan praktis, strategi, dan eksperimen prompt engineering untuk
               membangun workflow AI yang lebih efektif.
