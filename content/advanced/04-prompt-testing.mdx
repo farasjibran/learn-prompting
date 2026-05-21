@@ -1,0 +1,365 @@
+---
+title: "Prompt Testing & Evaluation"
+description: "Metode sistematis untuk menguji dan mengukur kualitas prompt"
+category: advanced
+order: 4
+readingTime: 10
+relatedModules: ["advanced/01-chain-of-thought", "token-optimization/04-template-reuse"]
+---
+
+## Introduction
+
+Prompt yang terlihat bagus belum tentu menghasilkan output konsisten. Testing dan evaluation adalah proses sistematis untuk memvalidasi bahwa prompt bekerja reliably across different inputs, edge cases, dan use cases.
+
+Tanpa testing, Anda tidak tahu apakah prompt gagal karena instruksi buruk, konteks kurang, atau model limitation. Lesson ini membahas framework untuk menguji prompt secara objektif.
+
+## Mengapa Testing Penting?
+
+### Masalah Tanpa Testing
+
+<Callout type="warning">
+Prompt yang bekerja untuk 1 contoh bisa gagal untuk 100 input lainnya. Testing mengungkap failure patterns yang tidak terlihat dari manual testing.
+</Callout>
+
+**Skenario umum:**
+- Prompt bekerja untuk happy path, gagal untuk edge cases
+- Output konsisten untuk input pendek, chaos untuk input panjang
+- Format output berubah-ubah tanpa pola jelas
+- Biaya token membengkak di production
+
+### Benefit Testing Sistematis
+
+1. **Konsistensi** — output predictable untuk berbagai input
+2. **Cost control** — deteksi token waste sebelum production
+3. **Quality baseline** — ukuran objektif untuk iterasi
+4. **Regression prevention** — perubahan prompt tidak break existing behavior
+
+## Framework Evaluation
+
+### 1. Define Success Criteria
+
+Sebelum testing, tentukan metrik sukses yang measurable.
+
+<ComparisonTable
+  techniques={[
+    {
+      technique: "Accuracy",
+      when: "Output harus factually correct",
+      tokens: "low",
+      quality: "high",
+      complexity: "medium"
+    },
+    {
+      technique: "Format Compliance",
+      when: "Output harus match struktur spesifik",
+      tokens: "low",
+      quality: "medium",
+      complexity: "low"
+    },
+    {
+      technique: "Completeness",
+      when: "Output harus cover semua requirement",
+      tokens: "medium",
+      quality: "high",
+      complexity: "medium"
+    },
+    {
+      technique: "Consistency",
+      when: "Output harus sama untuk input serupa",
+      tokens: "medium",
+      quality: "high",
+      complexity: "high"
+    },
+    {
+      technique: "Token Efficiency",
+      when: "Cost optimization penting",
+      tokens: "high",
+      quality: "medium",
+      complexity: "low"
+    }
+  ]}
+  caption="Pilih 2-3 metrik paling relevan untuk use case Anda. Tracking semua metrik = overhead tinggi."
+/>
+
+<Callout type="best-practice">
+Prioritaskan metrik berdasarkan business impact. Untuk production API: consistency > token efficiency. Untuk internal tool: completeness > format compliance.
+</Callout>
+
+### 2. Build Test Dataset
+
+Test dataset harus representatif dari real-world usage.
+
+**Struktur test dataset:**
+```text
+Test Case 1: Happy path (input normal, expected output jelas)
+Test Case 2: Edge case (input ekstrem: sangat pendek/panjang)
+Test Case 3: Ambiguous input (input yang bisa diinterpretasi berbeda)
+Test Case 4: Invalid input (input yang seharusnya ditolak)
+Test Case 5: Boundary condition (input di batas constraint)
+```
+
+<BeforeAfter
+  beforeTokens={45}
+  afterTokens={78}
+  language="text"
+  beforeCode="Test dengan 3 contoh: input pendek, input panjang, input dengan typo"
+  afterCode="Test dataset (10 cases):
+- 3 happy path (berbagai domain)
+- 3 edge cases (empty, 5000 chars, special chars)
+- 2 ambiguous (bisa diinterpretasi 2+ cara)
+- 2 invalid (missing required field, wrong format)"
+/>
+
+<Callout type="tip">
+Mulai dengan 10-15 test cases. Tambahkan case baru setiap kali menemukan failure di production.
+</Callout>
+
+### 3. Automated Testing
+
+Manual testing tidak scalable. Automate dengan script sederhana.
+
+**Contoh test script (pseudocode):**
+```javascript
+const testCases = [
+  { input: "...", expectedFormat: "JSON", expectedFields: ["name", "age"] },
+  { input: "...", expectedFormat: "JSON", expectedFields: ["name", "age"] }
+];
+
+testCases.forEach(test => {
+  const output = runPrompt(test.input);
+  
+  // Check format
+  assert(isValidJSON(output), "Output must be valid JSON");
+  
+  // Check fields
+  const parsed = JSON.parse(output);
+  test.expectedFields.forEach(field => {
+    assert(field in parsed, `Missing field: ${field}`);
+  });
+  
+  // Check token usage
+  const tokens = countTokens(output);
+  assert(tokens < 500, `Token limit exceeded: ${tokens}`);
+});
+```
+
+<Callout type="best-practice">
+Integrate test script ke CI/CD pipeline. Setiap perubahan prompt harus pass semua tests sebelum deploy.
+</Callout>
+
+## Metode Evaluation
+
+### A/B Testing
+
+Bandingkan 2 versi prompt untuk menentukan mana yang lebih baik.
+
+**Setup A/B test:**
+1. Variant A: prompt saat ini (baseline)
+2. Variant B: prompt baru (candidate)
+3. Metric: pilih 1-2 metrik utama (accuracy, token cost)
+4. Sample size: minimal 50 test cases per variant
+5. Statistical significance: gunakan t-test atau chi-square
+
+<BeforeAfter
+  beforeTokens={32}
+  afterTokens={48}
+  language="text"
+  beforeCode="Prompt A terasa lebih baik dari Prompt B berdasarkan 3 contoh yang saya coba"
+  afterCode="A/B test (n=100):
+- Prompt A: 85% accuracy, 450 avg tokens
+- Prompt B: 92% accuracy, 380 avg tokens
+- Winner: Prompt B (p < 0.05)"
+/>
+
+### Human Evaluation
+
+Untuk subjective quality (tone, creativity, readability), butuh human raters.
+
+**Human eval protocol:**
+1. Recruit 3-5 raters (internal team atau crowdsource)
+2. Beri rubric jelas (skala 1-5 untuk setiap dimensi)
+3. Blind evaluation (rater tidak tahu prompt mana yang generate output)
+4. Calculate inter-rater agreement (Cohen's kappa)
+5. Aggregate scores (median atau mean)
+
+<Callout type="warning">
+Human eval mahal dan lambat. Gunakan hanya untuk final validation, bukan iterasi cepat.
+</Callout>
+
+### LLM-as-Judge
+
+Gunakan LLM lain untuk evaluate output secara otomatis.
+
+**Prompt untuk LLM judge:**
+```text
+Evaluate the following output based on these criteria:
+1. Accuracy (1-5): Is the information factually correct?
+2. Completeness (1-5): Does it address all parts of the request?
+3. Clarity (1-5): Is it easy to understand?
+
+Output to evaluate:
+{output}
+
+Return JSON: {"accuracy": X, "completeness": Y, "clarity": Z, "reasoning": "..."}
+```
+
+<ComparisonTable
+  techniques={[
+    {
+      technique: "Automated Tests",
+      when: "Format, structure, token checks",
+      tokens: "low",
+      quality: "medium",
+      complexity: "low"
+    },
+    {
+      technique: "A/B Testing",
+      when: "Compare 2 prompt variants",
+      tokens: "high",
+      quality: "high",
+      complexity: "medium"
+    },
+    {
+      technique: "Human Evaluation",
+      when: "Subjective quality (tone, creativity)",
+      tokens: "high",
+      quality: "high",
+      complexity: "high"
+    },
+    {
+      technique: "LLM-as-Judge",
+      when: "Scale human-like evaluation",
+      tokens: "high",
+      quality: "medium",
+      complexity: "medium"
+    }
+  ]}
+  caption="Kombinasikan metode: automated tests untuk CI/CD, A/B testing untuk optimization, human eval untuk final validation."
+/>
+
+## Metrics Deep Dive
+
+### 1. Accuracy
+
+Seberapa sering output factually correct?
+
+**Cara ukur:**
+- Manual verification untuk 50-100 samples
+- Compare dengan ground truth (jika ada)
+- Fact-check dengan external source
+
+**Target:** 95%+ untuk production use cases
+
+### 2. Format Compliance
+
+Seberapa sering output match expected format?
+
+**Cara ukur:**
+```javascript
+function checkFormat(output, expectedFormat) {
+  if (expectedFormat === "JSON") {
+    try {
+      JSON.parse(output);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+  // Similar checks for other formats
+}
+```
+
+**Target:** 100% (format compliance harus strict)
+
+### 3. Token Efficiency
+
+Berapa token rata-rata per request?
+
+**Cara ukur:**
+```javascript
+const avgTokens = totalTokens / numRequests;
+const tokenPerDollar = avgTokens * pricePerToken;
+```
+
+**Target:** Depends on budget, tapi aim for 30-50% reduction dari baseline
+
+### 4. Latency
+
+Berapa lama AI generate response?
+
+**Cara ukur:**
+```javascript
+const start = Date.now();
+const output = await runPrompt(input);
+const latency = Date.now() - start;
+```
+
+**Target:** < 3s untuk interactive use, < 10s untuk batch processing
+
+## Regression Testing
+
+Setiap perubahan prompt harus pass regression tests.
+
+**Regression test checklist:**
+- [ ] All existing test cases still pass
+- [ ] Token usage tidak increase > 10%
+- [ ] Output format tetap konsisten
+- [ ] Edge cases masih handled correctly
+- [ ] No new failure patterns introduced
+
+<Callout type="best-practice">
+Simpan snapshot output untuk setiap test case. Compare snapshot lama vs baru untuk detect regressions.
+</Callout>
+
+## Iterasi Berdasarkan Data
+
+Testing menghasilkan data. Gunakan data untuk iterasi.
+
+**Iteration loop:**
+1. Run tests → identify failure patterns
+2. Analyze failures → categorize (format, accuracy, edge case)
+3. Hypothesize fix → update prompt
+4. Re-run tests → validate fix
+5. Deploy if all tests pass
+
+<BeforeAfter
+  beforeTokens={28}
+  afterTokens={52}
+  language="text"
+  beforeCode="Prompt gagal untuk 3 test cases. Saya tambahkan constraint 'be specific' dan sekarang works."
+  afterCode="Failure analysis (n=3):
+- All failures: input > 1000 chars
+- Root cause: context window overflow
+- Fix: add 'summarize if input > 800 chars'
+- Re-test: 100% pass rate (n=15)"
+/>
+
+## Production Monitoring
+
+Testing tidak berhenti setelah deploy. Monitor production metrics.
+
+**Metrics to track:**
+- Success rate (% requests yang generate valid output)
+- Average token usage per request
+- P95 latency
+- User feedback (thumbs up/down)
+- Cost per day
+
+<Callout type="warning">
+Set alerts untuk anomalies: success rate drop > 5%, token usage spike > 20%, latency > 10s.
+</Callout>
+
+## Summary
+
+Framework testing prompt:
+
+1. **Define success criteria** — pilih 2-3 metrik measurable
+2. **Build test dataset** — 10-15 cases covering happy path, edge cases, invalid input
+3. **Automate testing** — script untuk format, token, consistency checks
+4. **Choose evaluation method** — automated (fast), A/B (comparative), human (subjective), LLM-judge (scalable)
+5. **Track metrics** — accuracy, format compliance, token efficiency, latency
+6. **Regression testing** — setiap perubahan harus pass existing tests
+7. **Iterate with data** — analyze failures, hypothesize fix, validate
+8. **Monitor production** — track success rate, cost, latency, user feedback
+
+Testing sistematis mengubah prompt engineering dari trial-and-error menjadi data-driven optimization.

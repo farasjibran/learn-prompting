@@ -1,0 +1,316 @@
+---
+title: "Debugging Bad Responses"
+description: "Teknik sistematis untuk mendiagnosis dan memperbaiki output AI yang tidak sesuai"
+category: fundamentals
+order: 6
+readingTime: 7
+relatedModules: ["fundamentals/05-common-mistakes", "fundamentals/03-instruction-clarity"]
+---
+
+## Introduction
+
+AI memberikan jawaban yang salah, tidak lengkap, atau tidak sesuai format? Jangan langsung menyalahkan model. 90% masalah output berasal dari prompt yang ambiguous, konteks yang kurang, atau constraint yang tidak jelas.
+
+Lesson ini mengajarkan systematic debugging approach untuk mengidentifikasi root cause dan memperbaiki prompt dengan cepat.
+
+## Debugging Framework
+
+### Step 1: Classify the Problem
+
+Identifikasi jenis masalah sebelum mencari solusi.
+
+<ComparisonTable
+  techniques={[
+    {
+      technique: "Wrong Format",
+      when: "Output tidak match struktur yang diminta",
+      tokens: "low",
+      quality: "low",
+      complexity: "low"
+    },
+    {
+      technique: "Incomplete Answer",
+      when: "Output hanya cover sebagian requirement",
+      tokens: "medium",
+      quality: "low",
+      complexity: "medium"
+    },
+    {
+      technique: "Factually Incorrect",
+      when: "Output mengandung informasi salah",
+      tokens: "medium",
+      quality: "low",
+      complexity: "high"
+    },
+    {
+      technique: "Inconsistent Output",
+      when: "Output berbeda untuk input serupa",
+      tokens: "medium",
+      quality: "low",
+      complexity: "high"
+    },
+    {
+      technique: "Too Verbose",
+      when: "Output terlalu panjang, banyak filler",
+      tokens: "high",
+      quality: "medium",
+      complexity: "low"
+    }
+  ]}
+  caption="Setiap jenis masalah punya root cause dan fix yang berbeda. Classify dulu sebelum debug."
+/>
+
+### Step 2: Isolate the Root Cause
+
+Gunakan elimination method untuk menemukan penyebab.
+
+**Checklist diagnosis:**
+
+1. **Apakah instruksi jelas?**
+   - Coba baca ulang prompt Anda. Apakah orang lain bisa mengerti maksudnya?
+   - Apakah ada kata yang ambiguous? (contoh: "bagus", "lengkap", "detail")
+
+2. **Apakah konteks cukup?**
+   - Apakah AI punya semua informasi yang dibutuhkan untuk menjawab?
+   - Apakah ada asumsi implisit yang tidak Anda sebutkan?
+
+3. **Apakah format output spesifik?**
+   - Apakah Anda menyebutkan format yang diinginkan? (tabel, JSON, bullet points)
+   - Apakah Anda memberi contoh output?
+
+4. **Apakah ada constraint yang dilanggar?**
+   - Apakah Anda memberi batasan? (panjang, tone, scope)
+   - Apakah constraint saling bertentangan?
+
+<Callout type="tip">
+Mulai dari yang paling mudah difix: format dan constraint. Baru kemudian tackle clarity dan context issues.
+</Callout>
+
+## Common Problems & Fixes
+
+### Problem 1: Wrong Format
+
+**Symptom:** Output berupa paragraf, padahal Anda minta tabel.
+
+**Root cause:** Format tidak dispesifikkan dengan jelas.
+
+<BeforeAfter
+  beforeTokens={18}
+  afterTokens={32}
+  language="text"
+  beforeCode="Bandingkan React dan Vue untuk project saya"
+  afterCode="Bandingkan React vs Vue. Format: tabel markdown dengan kolom: Framework, Kelebihan, Kekurangan, Use Case. 4 baris."
+/>
+
+<Callout type="best-practice">
+Selalu sebutkan format output explicitly: "Format: JSON", "Format: bullet points", "Format: tabel 3 kolom".
+</Callout>
+
+### Problem 2: Incomplete Answer
+
+**Symptom:** Output hanya menjawab sebagian pertanyaan.
+
+**Root cause:** Pertanyaan terlalu luas atau multi-part tidak terstruktur.
+
+<BeforeAfter
+  beforeTokens={25}
+  afterTokens={48}
+  language="text"
+  beforeCode="Jelaskan cara deploy Next.js app, setup database, dan konfigurasi CI/CD"
+  afterCode="Jawab 3 pertanyaan ini secara terpisah:
+1. Cara deploy Next.js ke Vercel
+2. Setup PostgreSQL database di Supabase
+3. Konfigurasi GitHub Actions untuk CI/CD
+Format: numbered list dengan sub-steps."
+/>
+
+<Callout type="tip">
+Break down multi-part questions. Gunakan numbered list untuk memaksa AI address semua bagian.
+</Callout>
+
+### Problem 3: Factually Incorrect
+
+**Symptom:** Output mengandung informasi yang salah atau outdated.
+
+**Root cause:** Model hallucination atau knowledge cutoff.
+
+**Fix strategies:**
+
+1. **Provide source material**
+   ```text
+   Berdasarkan dokumentasi berikut: [paste docs]
+   Jelaskan cara menggunakan feature X.
+   ```
+
+2. **Ask for citations**
+   ```text
+   Jelaskan Y. Sertakan sumber untuk setiap klaim.
+   Jika tidak yakin, katakan "Saya tidak punya informasi terbaru tentang ini."
+   ```
+
+3. **Verify with follow-up**
+   ```text
+   [After getting answer]
+   Apakah informasi di atas masih accurate untuk [current year]?
+   Highlight bagian yang mungkin sudah outdated.
+   ```
+
+<Callout type="warning">
+Selalu verify factual claims, terutama untuk: dates, statistics, API syntax, library versions, legal/medical info.
+</Callout>
+
+### Problem 4: Inconsistent Output
+
+**Symptom:** Input serupa menghasilkan output berbeda.
+
+**Root cause:** Prompt terlalu open-ended, tidak ada constraint.
+
+<BeforeAfter
+  beforeTokens={22}
+  afterTokens={45}
+  language="text"
+  beforeCode="Buatkan commit message untuk perubahan ini: [code diff]"
+  afterCode="Buatkan commit message conventional format.
+Template: type(scope): description
+Type options: feat, fix, docs, refactor
+Max 50 chars untuk subject line
+Perubahan: [code diff]"
+/>
+
+<Callout type="best-practice">
+Tambahkan template atau format constraint untuk memaksa consistency. Gunakan few-shot examples jika perlu.
+</Callout>
+
+### Problem 5: Too Verbose
+
+**Symptom:** Output 500 kata, padahal Anda butuh 100 kata.
+
+**Root cause:** Tidak ada length constraint.
+
+<BeforeAfter
+  beforeTokens={15}
+  afterTokens={28}
+  language="text"
+  beforeCode="Jelaskan apa itu REST API"
+  afterCode="Jelaskan REST API dalam 3 kalimat. Target: developer yang sudah tahu HTTP. Skip intro dan history."
+/>
+
+**Teknik compression:**
+- Tambahkan word/sentence limit: "Maksimal 100 kata", "3-5 kalimat"
+- Specify audience: "Target: senior developer" (skip basic explanations)
+- Exclude sections: "Skip examples", "No code samples"
+
+## Advanced Debugging Techniques
+
+### Technique 1: Incremental Refinement
+
+Jangan langsung rewrite seluruh prompt. Ubah satu variable per iterasi.
+
+**Iteration example:**
+```text
+Iteration 1: Prompt dasar
+→ Problem: format salah
+Iteration 2: + tambah format constraint
+→ Problem: terlalu verbose
+Iteration 3: + tambah length limit
+→ Problem: missing context
+Iteration 4: + tambah tech stack info
+→ Success!
+```
+
+<Callout type="tip">
+Track setiap iterasi. Catat: apa yang diubah, apa hasilnya, apakah membaik atau memburuk.
+</Callout>
+
+### Technique 2: Prompt Decomposition
+
+Jika prompt kompleks terus gagal, pecah menjadi multiple prompts.
+
+**Before (single prompt):**
+```text
+Analyze this code, find bugs, suggest fixes, and rewrite it with best practices.
+```
+
+**After (decomposed):**
+```text
+Prompt 1: Analyze code → identify bugs
+Prompt 2: For each bug → suggest fix
+Prompt 3: Apply fixes → rewrite code
+Prompt 4: Review rewritten code → apply best practices
+```
+
+### Technique 3: Add Verification Step
+
+Minta AI verify outputnya sendiri.
+
+**Pattern:**
+```text
+[Your main prompt]
+
+After generating the answer, verify:
+1. Does it match the requested format?
+2. Did it address all parts of the question?
+3. Are there any obvious errors?
+
+If verification fails, regenerate.
+```
+
+<Callout type="warning">
+Verification step menambah token cost. Gunakan hanya untuk high-stakes outputs.
+</Callout>
+
+## Debugging Checklist
+
+Gunakan checklist ini setiap kali output tidak sesuai:
+
+**Format Issues:**
+- [ ] Apakah format output dispesifikkan? (JSON, tabel, bullet points)
+- [ ] Apakah ada contoh format yang diberikan?
+- [ ] Apakah struktur output dijelaskan dengan detail?
+
+**Content Issues:**
+- [ ] Apakah semua bagian pertanyaan addressed?
+- [ ] Apakah konteks yang relevan sudah diberikan?
+- [ ] Apakah ada ambiguitas dalam instruksi?
+
+**Quality Issues:**
+- [ ] Apakah ada length constraint?
+- [ ] Apakah target audience dispesifikkan?
+- [ ] Apakah tone/style dijelaskan?
+
+**Consistency Issues:**
+- [ ] Apakah ada template atau pattern yang harus diikuti?
+- [ ] Apakah ada constraint yang memaksa consistency?
+- [ ] Apakah few-shot examples diberikan?
+
+## When to Give Up on a Prompt
+
+Tidak semua prompt bisa difix. Tanda-tanda prompt tidak feasible:
+
+1. **Model limitation** — task terlalu kompleks untuk model size
+2. **Conflicting constraints** — requirement saling bertentangan
+3. **Insufficient context** — butuh informasi yang tidak tersedia
+4. **Wrong tool** — task lebih cocok untuk traditional programming
+
+<Callout type="tip">
+Jika sudah 5+ iterasi tanpa improvement signifikan, consider: (1) simplify task, (2) decompose menjadi sub-tasks, atau (3) gunakan tool lain.
+</Callout>
+
+## Summary
+
+Debugging framework:
+
+1. **Classify problem** — wrong format, incomplete, incorrect, inconsistent, verbose
+2. **Isolate root cause** — clarity, context, format, constraint
+3. **Apply targeted fix** — sesuaikan dengan jenis masalah
+4. **Iterate incrementally** — ubah satu variable per iterasi
+5. **Use checklist** — systematic verification sebelum declare "fixed"
+
+Common fixes:
+- Wrong format → add explicit format constraint
+- Incomplete → break down multi-part questions
+- Incorrect → provide source material, ask for citations
+- Inconsistent → add template/pattern constraint
+- Verbose → add length limit, specify audience
+
+Debugging adalah skill. Semakin sering practice, semakin cepat Anda identify root cause dan apply fix yang tepat.

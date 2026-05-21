@@ -17,6 +17,8 @@ const FOOTER_SECTIONS: readonly FooterSection[] = [
       { href: "/fundamentals", label: "Fundamentals" },
       { href: "/token-optimization", label: "Token Optimization" },
       { href: "/advanced", label: "Advanced Techniques" },
+      { href: "/practical-applications", label: "Practical Applications" },
+      { href: "/integration", label: "Integration" },
     ],
   },
   {

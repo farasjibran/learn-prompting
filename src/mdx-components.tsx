@@ -1,5 +1,7 @@
 import type { MDXComponents } from "mdx/types";
 import { BeforeAfter } from "./components/mdx/BeforeAfter";
+import { Callout } from "./components/mdx/Callout";
+import { ComparisonTable } from "./components/mdx/ComparisonTable";
 import { TokenChart } from "./components/mdx/TokenChart";
 import { slugifyHeading } from "./lib/mdx";
 
@@ -95,6 +97,8 @@ export function useMDXComponents(
       </blockquote>
     ),
     BeforeAfter,
+    Callout,
+    ComparisonTable,
     TokenChart,
     ...components,
   };
