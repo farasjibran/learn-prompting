@@ -2,6 +2,8 @@ export const MODULE_CATEGORIES = [
   "fundamentals",
   "token-optimization",
   "advanced",
+  "practical-applications",
+  "integration",
 ] as const;
 
 export type ModuleCategory = (typeof MODULE_CATEGORIES)[number];
