@@ -1,10 +1,10 @@
 "use client";
 
-import { useState } from "react";
-import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 import { getCategories, getTemplatesByCategory } from "@/lib/templates";
-import type { PromptTemplate } from "@/lib/templates";
+import { PromptTemplate } from "content/templates/templates-data";
+import { useState } from "react";
 
 function CopyButton({ text }: { text: string }): React.JSX.Element {
   const [copied, setCopied] = useState(false);
@@ -64,9 +64,12 @@ export default function TemplatesPage(): React.JSX.Element {
 
       <section className="bg-canvas px-md py-section md:px-xl md:py-section-lg">
         <div className="mx-auto max-w-[1280px]">
-          <h1 className="text-heading-2 text-charcoal md:text-heading-1">Prompt Templates</h1>
+          <h1 className="text-heading-2 text-charcoal md:text-heading-1">
+            Prompt Templates
+          </h1>
           <p className="mt-lg max-w-[600px] text-body-md text-slate">
-            Template prompt siap pakai yang sudah teroptimasi untuk berbagai use case. Klik &quot;Salin&quot; untuk langsung digunakan.
+            Template prompt siap pakai yang sudah teroptimasi untuk berbagai use
+            case. Klik &quot;Salin&quot; untuk langsung digunakan.
           </p>
 
           <div className="mt-xl flex flex-wrap gap-sm">
