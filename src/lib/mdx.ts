@@ -170,7 +170,7 @@ function parseFrontmatter(rawFrontmatter: string): ModuleFrontmatter {
   };
 
   // Parse optional Claude Learn specific fields
-  const optionalFields: Partial<ModuleFrontmatter> = {};
+  const optionalFields: Record<string, unknown> = {};
 
   if (entries.level) {
     optionalFields.level = removeWrappingQuotes(entries.level);
@@ -191,7 +191,7 @@ function parseFrontmatter(rawFrontmatter: string): ModuleFrontmatter {
     optionalFields.cta = removeWrappingQuotes(entries.cta);
   }
 
-  return { ...baseFrontmatter, ...optionalFields };
+  return { ...baseFrontmatter, ...optionalFields } as ModuleFrontmatter;
 }
 
 function getModuleFilePath(category: ModuleCategory, slug: string): string {

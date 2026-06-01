@@ -1,5 +1,6 @@
 import { getAllModules, getModuleBySlug } from "@/lib/mdx";
 import { LEARNING_PATHS } from "@/lib/claude-learn.types";
+import type { ClaudeLearnLesson, LearningPath } from "@/lib/claude-learn.types";
 export { LEARNING_PATHS } from "@/lib/claude-learn.types";
 export type { ClaudeLearnLesson, LearningPath } from "@/lib/claude-learn.types";
 
