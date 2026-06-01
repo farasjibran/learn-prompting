@@ -1,0 +1,108 @@
+---
+title: "Claude Projects & Cowork: Kolaborasi Tim"
+description: "Manfaatkan Claude Projects dan fitur kolaborasi untuk workflow tim yang lebih produktif."
+category: "claude-learn"
+order: 4
+readingTime: 8
+level: "Intermediate"
+time: "8 min"
+tags: ["intermediate", "collaboration", "projects", "team"]
+format: "guide"
+summary: "Setup Claude Projects untuk kolaborasi tim — shared context, knowledge base, dan workflow consistency."
+cta: "Setup Projects"
+relatedModules: ["claude-learn/02-claude-setup-basics"]
+---
+
+# Claude Projects & Cowork: Kolaborasi Tim
+
+Claude Projects memungkinkan Anda membuat workspace terpisah dengan konteks dan instructions yang terbagi dalam tim.
+
+## Apa Itu Claude Projects?
+
+Projects adalah workspace terisolasi yang memiliki:
+- **Custom instructions** sendiri
+- **Knowledge base** yang bisa di-upload
+- **Shared context** untuk semua anggota project
+
+## Kapan Menggunakan Projects?
+
+| Scenario | Gunakan Project? |
+|----------|------------------|
+| Tim marketing membuat campaign | ✅ Ya, project terpisah |
+| Individual coding task | ❌ Tidak perlu |
+| Dokumentasi product | ✅ Ya, dengan knowledge base |
+| Brainstorming random | ❌ Cukup chat biasa |
+
+## Setup Project untuk Tim
+
+### Langkah 1: Buat Project
+
+1. Di Claude.ai, klik **"Projects"** di sidebar
+2. Klik **"New Project"**
+3. Beri nama yang deskriptif, misal: "Marketing - Q3 Campaign"
+
+### Langkah 2: Konfigurasi Instructions
+
+Tambahkan custom instructions yang relevan untuk seluruh tim:
+
+```
+Project ini untuk tim Marketing PT Acme.
+Tone: Professional tapi approachable, hindari jargon berlebihan.
+Format: Selalu gunakan bullet point untuk action items.
+Brand guidelines: Gunakan "kita" bukan "kami", hindari kata "solusi" berulang.
+```
+
+### Langkah 3: Upload Knowledge Base
+
+Upload dokumen yang sering direferensikan:
+- Brand guidelines
+- Product documentation
+- Previous campaign examples
+- Competitor analysis
+
+Claude akan menggunakan dokumen ini sebagai konteks saat menjawab.
+
+## Best Practices untuk Tim
+
+### 1. Dokumentasi Conventions
+
+Buat file `README` di project yang berisi:
+- Tujuan project
+- Conventions yang disepakati
+- Contoh prompt yang sering digunakan
+- Siapa contact person untuk questions
+
+### 2. Template Prompts
+
+Buat library template prompt yang bisa di-copy tim:
+
+```
+Template: Campaign Brief
+---
+Buat campaign brief untuk [product/feature] dengan:
+- Target audience: [spesifik]
+- Key message: [1 kalimat]
+- Channels: [list channel]
+- Timeline: [start - end date]
+- Success metrics: [KPI]
+---
+```
+
+### 3. Regular Review
+
+Setiap 2 minggu:
+- Review apakah instructions masih relevan
+- Update knowledge base dengan info terbaru
+- Cleanup old conversations yang tidak diperlukan
+
+## Tips Kolaborasi
+
+1. **Naming convention** — gunakan prefix untuk conversations: `[DRAFT]`, `[FINAL]`, `[REVIEW]`
+2. **Version control** — untuk dokumen penting, tambahkan tanggal di nama file
+3. **Cross-reference** — link ke conversation lain saat context terkait
+
+## Langkah Selanjutnya
+
+Setelah menguasai Projects, pelajari:
+- **Claude Skills** — automasi workflow dengan custom skills
+- **Claude Code** — integrasi Claude untuk development

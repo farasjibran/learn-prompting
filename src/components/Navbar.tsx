@@ -21,6 +21,7 @@ const LEARNING_CATEGORIES: readonly NavigationLink[] = [
   { href: "/advanced", label: "Advanced" },
   { href: "/practical-applications", label: "Practical Applications" },
   { href: "/integration", label: "Integration" },
+  { href: "/claude-learn", label: "Claude Learn" },
 ];
 
 const NAVIGATION_LINKS: readonly (NavigationLink | DropdownSection)[] = [
