@@ -1,5 +1,4 @@
 import { getAllModules, getModuleBySlug } from "@/lib/mdx";
-import type { Module } from "@/lib/types";
 import { LEARNING_PATHS } from "@/lib/claude-learn.types";
 export { LEARNING_PATHS } from "@/lib/claude-learn.types";
 export type { ClaudeLearnLesson, LearningPath } from "@/lib/claude-learn.types";
@@ -36,20 +35,20 @@ export function getClaudeLearnLessons(): ClaudeLearnLesson[] {
  * Returns a single Claude Learn lesson by slug.
  */
 export function getClaudeLessonBySlug(slug: string): ClaudeLearnLesson | undefined {
-  const module = getModuleBySlug("claude-learn", slug);
+  const lessonData = getModuleBySlug("claude-learn", slug);
 
-  if (!module || !module.level || !module.time || !module.tags || !module.format || !module.summary || !module.cta) {
+  if (!lessonData || !lessonData.level || !lessonData.time || !lessonData.tags || !lessonData.format || !lessonData.summary || !lessonData.cta) {
     return undefined;
   }
 
   return {
-    ...module,
-    level: module.level,
-    time: module.time,
-    tags: module.tags,
-    format: module.format,
-    summary: module.summary,
-    cta: module.cta,
+    ...lessonData,
+    level: lessonData.level,
+    time: lessonData.time,
+    tags: lessonData.tags,
+    format: lessonData.format,
+    summary: lessonData.summary,
+    cta: lessonData.cta,
   };
 }
 

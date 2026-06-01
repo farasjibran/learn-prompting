@@ -9,7 +9,7 @@ import {
   type ClaudeLearnLesson,
   type LearningPath,
 } from "@/lib/claude-learn";
-import type { Module, TableOfContentsItem } from "@/lib/types";
+import type { TableOfContentsItem } from "@/lib/types";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -156,7 +156,7 @@ export default async function ClaudeLessonPage({
       />
       <main className="flex-1">
         <div className="mx-auto grid w-full max-w-7xl gap-6 px-md py-8 md:gap-8 md:px-8 md:py-10 lg:grid-cols-[240px_minmax(0,1fr)] lg:py-16">
-          <TableOfContents slug={slug} items={tableOfContents} />
+          <TableOfContents items={tableOfContents} />
           <article className="min-w-0 w-full max-w-3xl mx-auto">
             <nav className="mb-4">
               <Link
@@ -211,10 +211,8 @@ export default async function ClaudeLessonPage({
 }
 
 function TableOfContents({
-  slug,
   items,
 }: {
-  readonly slug: string;
   readonly items: readonly TableOfContentsItem[];
 }) {
   if (items.length === 0) {
