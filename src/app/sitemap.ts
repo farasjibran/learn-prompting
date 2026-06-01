@@ -1,4 +1,5 @@
 import { getAllModules } from "@/lib/mdx";
+import { getClaudeLearnLessons } from "@/lib/claude-learn";
 import type { MetadataRoute } from "next";
 import { statSync } from "node:fs";
 import path from "node:path";
@@ -29,6 +30,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/token-optimization",
     "/advanced",
     "/templates",
+    "/claude-learn",
   ].map((path) => ({
     url: `${baseUrl}${path}`,
     changeFrequency: "weekly",
@@ -47,5 +49,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     };
   });
 
-  return [...staticEntries, ...moduleEntries];
+  const claudeLearnEntries: MetadataRoute.Sitemap = getClaudeLearnLessons().map((lesson) => ({
+    url: `${baseUrl}/claude-learn/${lesson.slug}`,
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+    lastModified: getModuleLastModified("claude-learn", lesson.slug),
+  }));
+
+  return [...staticEntries, ...moduleEntries, ...claudeLearnEntries];
 }

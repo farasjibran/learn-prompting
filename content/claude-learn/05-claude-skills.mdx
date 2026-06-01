@@ -1,0 +1,108 @@
+---
+title: "Claude Skills: Automasi Workflow"
+description: "Pelajari cara menggunakan Claude Skills untuk mengotomasi tugas berulang dan mempercepat workflow."
+category: "claude-learn"
+order: 5
+readingTime: 7
+level: "Intermediate"
+time: "7 min"
+tags: ["intermediate", "skills", "automation", "workflow"]
+format: "guide"
+summary: "Gunakan Claude Skills untuk automasi — custom actions, repetitive tasks, dan workflow optimization."
+cta: "Pelajari Skills"
+relatedModules: ["claude-learn/04-claude-projects-cowork"]
+---
+
+# Claude Skills: Automasi Workflow
+
+Claude Skills memungkinkan Anda membuat "shortcut" untuk tugas yang sering dilakukan.
+
+## Apa Itu Claude Skills?
+
+Skills adalah custom capabilities yang bisa Anda definisikan untuk:
+- **Automasi task berulang** — format yang selalu sama
+- **Custom workflows** — proses multi-step dalam satu command
+- **Template execution** — generate output dari template
+
+## Use Cases Umum
+
+### 1. Content Review Skill
+
+```
+Skill: Content Review
+Trigger: "review ini" atau "review content"
+Action: 
+  1. Check grammar dan spelling
+  2. Evaluasi tone (sesuai brand guidelines?)
+  3. Suggest improvements untuk clarity
+  4. Score readability (1-10)
+```
+
+### 2. Meeting Notes Skill
+
+```
+Skill: Meeting Notes
+Trigger: "buat meeting notes"
+Action:
+  1. Extract key decisions
+  2. List action items dengan owner
+  3. Identify open questions
+  4. Format dalam template standar
+```
+
+### 3. Code Review Skill
+
+```
+Skill: Code Review
+Trigger: "review code ini"
+Action:
+  1. Check for bugs dan edge cases
+  2. Suggest improvements
+  3. Evaluate naming conventions
+  4. Check error handling
+```
+
+## Cara Membuat Skill
+
+### Di Claude.ai
+
+1. Buka Settings → Skills
+2. Klik "Create New Skill"
+3. Definisikan:
+   - **Name** — nama skill yang deskriptif
+   - **Trigger** — kata/kalimat yang mengaktifkan skill
+   - **Instructions** — apa yang harus dilakukan Claude
+   - **Output format** — bagaimana hasil ditampilkan
+
+### Best Practices untuk Instructions
+
+```
+✅ DO:
+- Gunakan action verbs: "Extract", "Format", "Analyze"
+- Spesifik tentang output: "Tabel dengan 3 kolom"
+- Include constraints: "Maksimal 5 poin"
+
+❌ DON'T:
+- Terlalu vague: "Buat yang bagus"
+- Overly complex: 10+ langkah dalam satu skill
+- Duplicate: Skill yang overlap fungsinya
+```
+
+## Tips Efektif
+
+1. **Start small** — buat skill untuk task yang paling sering dilakukan dulu
+2. **Test thoroughly** — coba berbagai input sebelum share ke tim
+3. **Document** — catat apa yang setiap skill lakukan
+4. **Iterate** — update skill berdasarkan feedback
+
+## Kapan TIDAK Perlu Skill
+
+- Task yang hanya dilakukan sekali-sekali
+- Task yang membutuhkan konteks berbeda setiap kali
+- Task yang bisa dilakukan dengan simple prompt
+
+## Langkah Selanjutnya
+
+Setelah menguasai Skills, lanjutkan ke:
+- **Claude Code** — Claude untuk development workflow
+- **Claude API Basics** — integrasi Claude ke aplikasi Anda

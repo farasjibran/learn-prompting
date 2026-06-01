@@ -1,0 +1,115 @@
+---
+title: "Prompting Patterns for Claude"
+description: "Kuasai teknik prompting khusus Claude untuk hasil yang lebih akurat dan konsisten."
+category: "claude-learn"
+order: 3
+readingTime: 10
+level: "Intermediate"
+time: "10 min"
+tags: ["intermediate", "prompting", "patterns"]
+format: "guide"
+summary: "Teknik prompting khusus Claude — role prompting, chain of thought, few-shot, dan output control."
+cta: "Pelajari Patterns"
+relatedModules: ["claude-learn/01-claude-for-dummies", "claude-learn/02-claude-setup-basics"]
+---
+
+# Prompting Patterns for Claude
+
+Claude merespons dengan sangat baik terhadap pola-pola prompting tertentu. Kuasai pattern ini untuk hasil maksimal.
+
+## 1. Role Prompting
+
+Berikan Claude role spesifik untuk mendapatkan output yang lebih fokus:
+
+```
+Anda adalah senior copywriter dengan 10 tahun pengalaman di B2B SaaS.
+Tulis landing page copy untuk product analytics tool yang target audience-nya adalah product manager.
+```
+
+**Mengapa bekerja:** Claude mengadopsi perspective dan expertise yang sesuai, menghasilkan output yang lebih authoritative.
+
+## 2. Chain of Thought
+
+Minta Claude berpikir step-by-step untuk problem kompleks:
+
+```
+Sebelum memberikan jawaban akhir, jelaskan langkah-langkah pemikiran Anda.
+Problem: Tim engineering kita memiliki velocity yang menurun 3 sprint terakhir.
+Apa kemungkinan root cause dan bagaimana cara investigasinya?
+```
+
+**Mengapa bekerja:** Claude memproses masalah secara sistematis, mengurangi logical errors.
+
+## 3. Few-Shot Examples
+
+Berikan contoh input-output untuk pattern yang diinginkan:
+
+```
+Ubah kalimat berikut menjadi lebih profesional.
+
+Contoh:
+Input: "gw rasa kita harus ubah approach nih"
+Output: "Saya merekomendasikan kita untuk mengevaluasi dan menyesuaikan pendekatan yang sedang digunakan"
+
+Input: "meetingnya gajelas banget tadi"
+Output: "Meeting tadi kurang memberikan clarity mengenai next steps dan action items"
+
+Input: "kita butuh lebih banyak data sebelum decide"
+Output:
+```
+
+**Mengapa bekerja:** Claude sangat baik dalam pattern matching dan akan mengikuti format yang diberikan.
+
+## 4. Output Control
+
+Spesifikasikan format output dengan jelas:
+
+```
+Buat analisis SWOT untuk fitur baru kami. Format output:
+- Gunakan tabel markdown dengan kolom: Factor, Description, Impact (High/Medium/Low)
+- Maksimal 3 poin per kategori
+- Sertakan 1 paragraf kesimpulan di akhir
+```
+
+## 5. Constraint Setting
+
+Berikan batasan eksplisit:
+
+```
+Jelaskan konsep API rate limiting untuk audience non-technical.
+Constraint:
+- Maksimal 150 kata
+- Jangan gunakan istilah technical tanpa analogi
+- Sertakan 1 contoh dari kehidupan sehari-hari
+```
+
+## 6. Multi-Part Prompts
+
+Untuk task kompleks, pecah menjadi beberapa bagian:
+
+```
+Bagian 1: Identifikasi 5 risiko utama dari decision ini
+Bagian 2: Untuk setiap risiko, berikan mitigation strategy
+Bagian 3: Prioritaskan risiko berdasarkan impact × probability
+```
+
+## Pattern Combinations
+
+Pattern paling powerful ketika dikombinasikan:
+
+```
+Anda adalah UX researcher senior. (Role)
+
+Kami punya masalah: user drop-off di onboarding flow mencapai 60%. 
+
+Pertama, jelaskan framework analisis yang akan Anda gunakan. (Chain of Thought)
+Kedua, berikan 3 hipotesis utama beserta cara validasinya.
+
+Format: (Output Control)
+- Tabel dengan kolom: Hipotesis, Validation Method, Priority
+- Maksimal 200 kata untuk penjelasan
+```
+
+## Latihan
+
+Coba kombinasikan minimal 2 pattern dalam prompt Anda berikutnya. Lihat bagaimana kualitas output berubah.

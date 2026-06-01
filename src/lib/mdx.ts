@@ -160,7 +160,7 @@ function parseFrontmatter(rawFrontmatter: string): ModuleFrontmatter {
     throw new Error(`Invalid module category: ${category}`);
   }
 
-  return {
+  const baseFrontmatter: Omit<ModuleFrontmatter, "level" | "time" | "tags" | "format" | "summary" | "cta"> = {
     title: requireString(entries.title, "title"),
     description: requireString(entries.description, "description"),
     category,
@@ -168,6 +168,30 @@ function parseFrontmatter(rawFrontmatter: string): ModuleFrontmatter {
     readingTime: requireNumber(entries.readingTime, "readingTime"),
     relatedModules: parseStringArray(entries.relatedModules ?? "[]"),
   };
+
+  // Parse optional Claude Learn specific fields
+  const optionalFields: Partial<ModuleFrontmatter> = {};
+
+  if (entries.level) {
+    optionalFields.level = removeWrappingQuotes(entries.level);
+  }
+  if (entries.time) {
+    optionalFields.time = removeWrappingQuotes(entries.time);
+  }
+  if (entries.tags) {
+    optionalFields.tags = parseStringArray(entries.tags);
+  }
+  if (entries.format) {
+    optionalFields.format = removeWrappingQuotes(entries.format);
+  }
+  if (entries.summary) {
+    optionalFields.summary = removeWrappingQuotes(entries.summary);
+  }
+  if (entries.cta) {
+    optionalFields.cta = removeWrappingQuotes(entries.cta);
+  }
+
+  return { ...baseFrontmatter, ...optionalFields };
 }
 
 function getModuleFilePath(category: ModuleCategory, slug: string): string {

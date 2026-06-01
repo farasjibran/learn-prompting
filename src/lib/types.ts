@@ -4,6 +4,7 @@ export const MODULE_CATEGORIES = [
   "advanced",
   "practical-applications",
   "integration",
+  "claude-learn",
 ] as const;
 
 export type ModuleCategory = (typeof MODULE_CATEGORIES)[number];
@@ -15,6 +16,13 @@ export interface ModuleFrontmatter {
   readonly order: number;
   readonly readingTime: number;
   readonly relatedModules: readonly string[];
+  // Claude Learn specific fields (optional for backward compatibility)
+  readonly level?: string;
+  readonly time?: string;
+  readonly tags?: readonly string[];
+  readonly format?: string;
+  readonly summary?: string;
+  readonly cta?: string;
 }
 
 export interface Module extends ModuleFrontmatter {
