@@ -16,7 +16,7 @@ export interface ModuleFrontmatter {
   readonly order: number;
   readonly readingTime: number;
   readonly relatedModules: readonly string[];
-  // Claude Learn specific fields (optional for backward compatibility)
+  // Learn Claude specific fields (optional for backward compatibility)
   readonly level?: string;
   readonly time?: string;
   readonly tags?: readonly string[];

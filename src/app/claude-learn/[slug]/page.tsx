@@ -5,9 +5,7 @@ import { getTableOfContents } from "@/lib/mdx";
 import {
   getClaudeLessonBySlug,
   getClaudeLearnLessons,
-  getPathNavigation,
   type ClaudeLearnLesson,
-  type LearningPath,
 } from "@/lib/claude-learn";
 import type { TableOfContentsItem } from "@/lib/types";
 import type { Metadata } from "next";
@@ -20,8 +18,7 @@ interface ClaudeLessonPageProps {
   }>;
 }
 
-interface PathNavigation {
-  readonly path?: LearningPath;
+interface ClaudeLessonNavigation {
   readonly previousLesson?: ClaudeLearnLesson;
   readonly nextLesson?: ClaudeLearnLesson;
 }
@@ -45,7 +42,7 @@ export async function generateMetadata({
   const canonicalUrl = `https://learn-prompting-id.netlify.app/claude-learn/${slug}`;
 
   return {
-    title: `${lesson.title} — Claude Learn`,
+    title: `${lesson.title} — Learn Claude`,
     description: lesson.description,
     openGraph: {
       type: "article",
@@ -89,21 +86,17 @@ function getLevelBadgeColor(level: string): string {
 
 function getLessonNavigation(
   currentSlug: string,
-): PathNavigation {
-  const pathNav = getPathNavigation(currentSlug);
+): ClaudeLessonNavigation {
   const lessons = getClaudeLearnLessons();
+  const currentIndex = lessons.findIndex((item) => item.slug === currentSlug);
 
-  if (!pathNav.path || !pathNav.previousSlug || !pathNav.nextSlug) {
-    return { path: pathNav.path };
+  if (currentIndex === -1) {
+    return {};
   }
 
-  const previousLesson = lessons.find((l) => l.slug === pathNav.previousSlug);
-  const nextLesson = lessons.find((l) => l.slug === pathNav.nextSlug);
-
   return {
-    path: pathNav.path,
-    previousLesson,
-    nextLesson,
+    previousLesson: lessons[currentIndex - 1],
+    nextLesson: lessons[currentIndex + 1],
   };
 }
 
@@ -176,13 +169,13 @@ export default async function ClaudeLessonPage({
                     strokeLinejoin="round"
                   />
                 </svg>
-                Claude Learn
+                Learn Claude
               </Link>
             </nav>
             <header className="mb-8 border-b border-hairline pb-6 md:mb-10 md:pb-8">
               <div className="mb-3 flex items-center gap-sm">
                 <span className="text-body-sm uppercase tracking-[0.18em] text-steel">
-                  Claude Learn
+                  Learn Claude
                 </span>
                 <span
                   className={`rounded-sm px-xs py-xxs text-caption-bold ${getLevelBadgeColor(lesson.level)}`}
@@ -201,7 +194,7 @@ export default async function ClaudeLessonPage({
               </p>
             </header>
             <MdxContent content={lesson.content} />
-            <PathLessonNavigation navigation={pathNavigation} />
+            <LessonNavigation navigation={pathNavigation} />
           </article>
         </div>
       </main>
@@ -220,7 +213,7 @@ function TableOfContents({
   }
 
   return (
-    <aside className="lg:sticky lg:top-8 lg:h-fit">
+    <aside className="lg:sticky lg:top-24 lg:h-fit">
       <details className="rounded-sm border border-hairline bg-surface-soft p-4 lg:hidden">
         <summary className="cursor-pointer text-body-sm font-semibold text-ink">
           Daftar isi
@@ -250,7 +243,7 @@ function TableOfContents({
       </details>
       <nav className="hidden rounded-sm border border-hairline bg-surface-soft p-4 lg:block">
         <Link
-          className="mb-4 inline-flex items-center gap-1 text-body-sm text-steel transition-colors hover:text-charcoal"
+          className="inline-flex items-center gap-1 text-body-sm text-steel transition-colors hover:text-charcoal"
           href="/claude-learn"
         >
           <svg
@@ -299,37 +292,23 @@ function TocList({
   );
 }
 
-function PathLessonNavigation({
+function LessonNavigation({
   navigation,
 }: {
-  readonly navigation: PathNavigation;
+  readonly navigation: ClaudeLessonNavigation;
 }) {
-  if (!navigation.path) {
-    return null;
-  }
-
   return (
-    <section className="mt-14 border-t border-hairline pt-8">
-      <div className="mb-4 flex items-center gap-sm">
-        <span className="text-heading-4">{navigation.path.icon}</span>
-        <div>
-          <h2 className="text-heading-3 text-ink">{navigation.path.title}</h2>
-          <p className="text-body-sm text-slate">{navigation.path.description}</p>
-        </div>
-      </div>
-
-      <nav className="mt-6 grid gap-4 sm:grid-cols-2">
-        <LessonNavLink
-          label="Sebelumnya"
-          lesson={navigation.previousLesson}
-        />
-        <LessonNavLink
-          label="Berikutnya"
-          lesson={navigation.nextLesson}
-          align="right"
-        />
-      </nav>
-    </section>
+    <nav className="mt-12 grid gap-4 border-t border-hairline pt-8 sm:grid-cols-2">
+      <LessonNavLink
+        label="Sebelumnya"
+        lesson={navigation.previousLesson}
+      />
+      <LessonNavLink
+        label="Berikutnya"
+        lesson={navigation.nextLesson}
+        align="right"
+      />
+    </nav>
   );
 }
 

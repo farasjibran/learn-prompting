@@ -98,7 +98,7 @@ function TagFilter({
   readonly tags: readonly string[];
 }): React.JSX.Element {
   return (
-    <section className="mt-xl rounded-lg border border-hairline bg-card-tint-lavender p-lg">
+    <section className="mt-xl rounded-lg border border-hairline bg-surface-soft p-lg">
       <h2 className="text-heading-4 text-charcoal">Filter tag</h2>
       <div className="mt-md flex flex-wrap gap-sm">
         <Link

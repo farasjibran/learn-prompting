@@ -15,7 +15,7 @@ export default function AboutPage(): React.JSX.Element {
         <h1 className="text-heading-2 text-charcoal md:text-heading-1">About</h1>
 
         <section>
-          <div className="mt-xl rounded-lg border border-hairline bg-card-tint-lavender p-lg md:p-xxl">
+          <div className="mt-xl rounded-lg border border-hairline bg-surface-soft p-lg md:p-xxl">
             <div className="flex flex-col items-center gap-lg md:flex-row md:items-start">
               <div className="flex size-20 items-center justify-center rounded-full bg-primary text-[40px] font-bold text-on-dark md:size-28 md:text-[56px]">
                 FJ

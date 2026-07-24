@@ -169,7 +169,7 @@ function parseFrontmatter(rawFrontmatter: string): ModuleFrontmatter {
     relatedModules: parseStringArray(entries.relatedModules ?? "[]"),
   };
 
-  // Parse optional Claude Learn specific fields
+  // Parse optional Learn Claude specific fields
   const optionalFields: Record<string, unknown> = {};
 
   if (entries.level) {
