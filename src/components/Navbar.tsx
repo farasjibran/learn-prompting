@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef, useEffect, useMemo } from "react";
 import Fuse from "fuse.js";
@@ -240,12 +241,31 @@ function SearchDropdown(): React.JSX.Element {
   );
 }
 
+function BrandLogo(): React.JSX.Element {
+  return (
+    <Image
+      src="/favicon.svg"
+      alt="logo-image"
+      aria-hidden="true"
+      width={40}
+      height={40}
+      className="h-9 w-9 shrink-0 rounded-lg shadow-subtle md:h-10 md:w-10"
+      priority
+    />
+  );
+}
+
 export function Navbar(): React.JSX.Element {
   return (
     <header className="sticky top-0 z-40 border-b border-hairline bg-canvas/95 backdrop-blur-sm">
       <nav className="mx-auto flex max-w-[1280px] items-center justify-between px-md py-sm md:px-xxl md:py-md">
-        <Link href="/" className="text-heading-5 font-bold text-ink md:text-heading-4">
-          Learn Prompting
+        <Link
+          href="/"
+          className="inline-flex items-center gap-3 text-ink transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-purple focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+          aria-label="Learn Prompting"
+        >
+          <BrandLogo />
+          <span className="text-heading-5 font-bold md:text-heading-4">Learn Prompting</span>
         </Link>
 
         <div className="flex items-center gap-lg">
