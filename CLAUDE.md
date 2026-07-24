@@ -11,7 +11,7 @@
 
 ## Core Libraries
 Key dependencies yang mempengaruhi arsitektur:
-- **next** `^15.5.18` — App Router, metadata, sitemap, static rendering.
+- **next** `^15.5.18` (resolved `15.5.21`) — App Router, metadata, sitemap, static rendering.
 - **react / react-dom** `^19.2.6` — UI runtime dan client components.
 - **@next/mdx** `^15.5.18` — MDX page extension integration.
 - **@mdx-js/mdx / @mdx-js/react** `^3.1.1` — runtime MDX evaluation for lesson content.
@@ -20,6 +20,7 @@ Key dependencies yang mempengaruhi arsitektur:
 - **fuse.js** `^7.3.0` — client-side fuzzy search in Navbar.
 - **@next/third-parties** `^16.2.6` — Google Analytics integration in root layout.
 - **tailwindcss / @tailwindcss/postcss** `^4` — design tokens and utility styling.
+- **npm overrides** — force patched transitive `postcss` and `sharp` versions for security audit cleanliness.
 
 ## Perintah Penting
 ```bash
