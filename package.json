@@ -1,7 +1,18 @@
 {
   "name": "learn-prompting-next",
   "version": "0.1.0",
-  "private": true,
+  "description": "Platform edukasi prompt engineering interaktif dalam Bahasa Indonesia",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/farasjibran/learn-prompting.git"
+  },
+  "keywords": ["prompt-engineering", "education", "indonesia", "nextjs", "mdx"],
+  "author": "Faras Jibran <farasjibran@gmail.com>",
+  "bugs": {
+    "url": "https://github.com/farasjibran/learn-prompting/issues"
+  },
+  "homepage": "https://learn-prompting-id.netlify.app",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

@@ -1,6 +1,10 @@
-# Learn Prompting
+# Learn Prompting Indonesia 🇮🇩
 
-Interactive educational platform for learning prompt engineering in Bahasa Indonesia. Covers fundamentals, token optimization, advanced techniques, practical workflows, API integration, and Claude-focused learning paths. Built with Next.js 15, React 19, MDX, and Tailwind CSS 4.
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
+[![Build Status](https://github.com/farasjibran/learn-prompting/actions/workflows/ci.yml/badge.svg)](https://github.com/farasjibran/learn-prompting/actions)
+[![Netlify Status](https://api.netlify.com/api/v1/badges/751226d9-7531-4f04-bff4-c9d60c07cfeb/deploy-status)](https://learn-prompting-id.netlify.app)
+
+Platform edukasi prompt engineering interaktif dalam Bahasa Indonesia. Covers fundamentals, token optimization, advanced techniques, practical workflows, API integration, and Claude-focused learning paths. Built with Next.js 15, React 19, MDX, and Tailwind CSS 4.
 
 ## What This Teaches
 
@@ -142,4 +146,16 @@ npm run start    # Start production server
 npm run lint     # ESLint check
 ```
 
-Canonical production URL currently points to `https://learn-prompting-id.netlify.app`. Deploy to Netlify, Vercel, or any Node.js host that supports Next.js.
+Canonical production URL: `https://learn-prompting-id.netlify.app`.
+
+## Contributing
+
+Lihat [CONTRIBUTING.md](./CONTRIBUTING.md) untuk panduan lengkap kontribusi.
+
+## License
+
+MIT © [Learn Prompting Indonesia Contributors](./LICENSE)
+
+## Code of Conduct
+
+Proyek ini mengadopsi [Contributor Covenant](./CODE_OF_CONDUCT.md).
