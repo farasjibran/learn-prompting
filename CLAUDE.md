@@ -11,7 +11,7 @@
 
 ## Core Libraries
 Key dependencies yang mempengaruhi arsitektur:
-- **next** `^15.5.18` — App Router, metadata, sitemap, static rendering.
+- **next** `^15.5.18` (resolved `15.5.21`) — App Router, metadata, sitemap, static rendering.
 - **react / react-dom** `^19.2.6` — UI runtime dan client components.
 - **@next/mdx** `^15.5.18` — MDX page extension integration.
 - **@mdx-js/mdx / @mdx-js/react** `^3.1.1` — runtime MDX evaluation for lesson content.
@@ -20,6 +20,7 @@ Key dependencies yang mempengaruhi arsitektur:
 - **fuse.js** `^7.3.0` — client-side fuzzy search in Navbar.
 - **@next/third-parties** `^16.2.6` — Google Analytics integration in root layout.
 - **tailwindcss / @tailwindcss/postcss** `^4` — design tokens and utility styling.
+- **npm overrides** — force patched transitive `postcss` and `sharp` versions for security audit cleanliness.
 
 ## Perintah Penting
 ```bash
@@ -41,11 +42,14 @@ content/integration/        # API integration lessons
 content/claude-learn/       # Claude-specific learning path lessons
 content/blog/               # Blog MDX posts
 content/templates/          # Prompt template data
+.github/                    # GitHub issue templates, PR template, CI workflow
+docs/devlogs/               # Cumulative development logs per branch
 public/                     # Static assets, favicon, OG image, robots.txt
 src/app/                    # Next.js App Router pages and sitemap
 src/components/             # Shared UI and MDX components
 src/lib/                    # Content loaders, search, types, utilities
 src/styles/                 # Tailwind CSS 4 global theme tokens
+LICENSE / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md # Open-source governance docs
 ```
 
 ## Module Map
@@ -143,6 +147,8 @@ Entry points untuk menghubungkan fitur baru:
 - **MDX component mapping**: add component import/export in `src/mdx-components.tsx`.
 - **Theme tokens**: edit `src/styles/globals.css`; keep `DESIGN.md` aligned.
 - **SEO sitemap**: `src/app/sitemap.ts`.
+- **Open-source governance**: root `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `CHANGELOG.md`.
+- **GitHub automation**: `.github/workflows/ci.yml`, `.github/ISSUE_TEMPLATE/*`, `.github/PULL_REQUEST_TEMPLATE.md`.
 
 ## Auth & Session
 Auth belum dikonfigurasi. Tidak ada login, session, user model, auth backend, or permission system.
