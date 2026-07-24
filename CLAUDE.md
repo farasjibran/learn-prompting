@@ -55,11 +55,11 @@ LICENSE / CONTRIBUTING.md / SECURITY.md / CODE_OF_CONDUCT.md # Open-source gover
 ## Module Map
 
 **Hub modules** (hati-hati saat modifikasi — banyak modul tergantung):
-- `src/lib/mdx.ts` ← lesson route, module index pages, sitemap, Claude Learn loader.
+- `src/lib/mdx.ts` ← lesson route, module index pages, sitemap, Learn Claude loader.
 - `src/lib/types.ts` ← MDX loader, blog loader, search types, route components.
 - `src/components/Navbar.tsx` ← all public pages and lesson pages.
 - `src/components/Footer.tsx` ← all public pages and lesson pages.
-- `src/components/mdx/MdxContent.tsx` ← generic lesson route and Claude Learn lesson route.
+- `src/components/mdx/MdxContent.tsx` ← generic lesson route and Learn Claude lesson route.
 
 ### `src/app/` — route layer and page composition
 Maps URL routes to page components, metadata, sitemap, and static params. Depends: `src/components/`, `src/lib/`, `content/`.
@@ -74,14 +74,14 @@ Provides site chrome and reusable MDX widgets. Depends: Tailwind theme tokens, `
 - **flow**: MDX content imports custom components through `src/mdx-components.tsx`; pages reuse chrome directly.
 
 ### `src/lib/` — content loaders and domain utilities
-Loads filesystem content, parses frontmatter, sorts lessons/posts, builds Claude Learn filters, exposes shared types. Depends: Node fs/path on server-side modules and content files.
+Loads filesystem content, parses frontmatter, sorts lessons/posts, builds Learn Claude lesson metadata, exposes shared types. Depends: Node fs/path on server-side modules and content files.
 - **content loaders**: `mdx.ts`, `blog.ts`, `claude-learn.ts`, `templates.ts`.
 - **types/config**: `types.ts`, `claude-learn.types.ts`.
 - **utilities**: `search.ts`, `token-estimation.ts`.
 - **flow**: route/page calls loader → loader reads `content/` → route renders cards or MDX.
 
 ### `content/` — educational content source
-Source of truth for lessons, Claude Learn lessons, blog posts, and prompt templates. Depends: frontmatter contracts in `src/lib/types.ts` and template type in `content/templates/templates-data.ts`.
+Source of truth for lessons, Learn Claude lessons, blog posts, and prompt templates. Depends: frontmatter contracts in `src/lib/types.ts` and template type in `content/templates/templates-data.ts`.
 - **lesson categories**: `fundamentals`, `token-optimization`, `advanced`, `practical-applications`, `integration`, `claude-learn`.
 - **blog**: `content/blog/*.mdx`.
 - **templates**: `content/templates/templates-data.ts`.
@@ -109,15 +109,15 @@ Belum ada API layer. Project tidak memiliki `src/app/api/*/route.ts` dan tidak a
 ## Template & Layout
 - **Root layout**: `src/app/layout.tsx` — imports `src/styles/globals.css`, defines site metadata, viewport, favicon, Open Graph/Twitter metadata, canonical URL, and Google Analytics integration.
 - **Lesson layout pattern**: `src/app/[category]/[slug]/page.tsx` — shared `Navbar`, table of contents, MDX article, related topics, prev/next navigation, JSON-LD Article.
-- **Claude lesson layout pattern**: `src/app/claude-learn/[slug]/page.tsx` — shared `Navbar`, table of contents, MDX article, learning-path navigation, JSON-LD Article.
-- **Common blocks**: `Navbar`, `Footer`, hero sections, module cards, tag/filter controls, MDX article body.
+- **Learn Claude lesson layout pattern**: `src/app/claude-learn/[slug]/page.tsx` — shared `Navbar`, table of contents, MDX article, prev/next lesson navigation, JSON-LD Article.
+- **Common blocks**: `Navbar`, `Footer`, hero sections, module cards, MDX article body.
 
 ## Base Classes & Utilities
 Tidak ada custom base classes atau middleware — gunakan default Next.js App Router patterns.
 Utilities yang harus di-reuse:
 - `src/lib/mdx.ts` — module loading, frontmatter parsing, TOC generation, heading slugification.
 - `src/lib/blog.ts` — blog loading, tag extraction, post filtering.
-- `src/lib/claude-learn.ts` — Claude Learn filtering and path navigation.
+- `src/lib/claude-learn.ts` — Learn Claude lesson loading and metadata narrowing.
 - `src/lib/templates.ts` — prompt template category filtering.
 - `src/lib/search.ts` — Fuse.js search wrapper/types.
 - `src/lib/token-estimation.ts` — token estimation utility.
@@ -141,7 +141,7 @@ Entry points untuk menghubungkan fitur baru:
 - **Homepage learning paths**: `src/app/page.tsx` (`LEARNING_PATHS`).
 - **Module categories**: `src/lib/types.ts` (`MODULE_CATEGORIES`).
 - **Generic lesson registration**: add `.mdx` file under `content/<category>/` with valid frontmatter; route handled by `src/app/[category]/[slug]/page.tsx`.
-- **Claude Learn registration**: add `.mdx` file under `content/claude-learn/` with Claude fields; update `src/lib/claude-learn.types.ts` learning paths if needed.
+- **Learn Claude registration**: add `.mdx` file under `content/claude-learn/` with Claude fields; route handled by `src/app/claude-learn/[slug]/page.tsx`.
 - **Blog registration**: add `.mdx` file under `content/blog/`; route handled by `src/app/blog/[slug]/page.tsx`.
 - **Prompt templates**: edit `content/templates/templates-data.ts`; UI reads through `src/lib/templates.ts` and `src/app/templates/page.tsx`.
 - **MDX component mapping**: add component import/export in `src/mdx-components.tsx`.

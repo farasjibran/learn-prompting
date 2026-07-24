@@ -174,7 +174,7 @@ function TableOfContents({
   }
 
   return (
-    <aside className="lg:sticky lg:top-8 lg:h-fit">
+    <aside className="lg:sticky lg:top-24 lg:h-fit">
       <details className="rounded-sm border border-hairline bg-surface-soft p-4 lg:hidden">
         <summary className="cursor-pointer text-body-sm font-semibold text-ink">
           Daftar isi
@@ -204,7 +204,7 @@ function TableOfContents({
       </details>
       <nav className="hidden rounded-sm border border-hairline bg-surface-soft p-4 lg:block">
         <Link
-          className="mb-4 inline-flex items-center gap-1 text-body-sm text-steel transition-colors hover:text-charcoal"
+          className="inline-flex items-center gap-1 text-body-sm text-steel transition-colors hover:text-charcoal"
           href={`/${category}`}
         >
           <svg

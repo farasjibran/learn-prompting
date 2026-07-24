@@ -204,7 +204,7 @@ function TableOfContents({
   }
 
   return (
-    <aside className="lg:sticky lg:top-8 lg:h-fit">
+    <aside className="lg:sticky lg:top-24 lg:h-fit">
       <details className="rounded-sm border border-hairline bg-card-tint-lavender p-4 lg:hidden">
         <summary className="cursor-pointer text-body-sm font-semibold text-charcoal">
           Daftar isi
@@ -214,7 +214,7 @@ function TableOfContents({
         </div>
         <TocList className="mt-4" items={items} />
       </details>
-      <nav className="hidden rounded-sm border border-hairline bg-card-tint-lavender p-4 lg:block">
+      <nav className="hidden rounded-sm border border-hairline bg-surface-soft p-4 lg:block">
         <TocBackLink />
         <div className="my-4 border-b border-hairline" />
         <p className="mb-4 text-body-sm font-semibold text-charcoal">

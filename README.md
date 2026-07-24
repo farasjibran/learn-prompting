@@ -15,7 +15,7 @@ Platform edukasi prompt engineering interaktif dalam Bahasa Indonesia. Covers fu
 | **Advanced** | 4 | Chain-of-thought, reasoning trees, multi-step workflows, prompt testing and evaluation |
 | **Practical Applications** | 1 | Coding assistant prompt patterns for tools like Copilot, Cursor, and ChatGPT |
 | **Integration** | 1 | AI API usage, error handling, cost optimization, and production best practices |
-| **Claude Learn** | 8 | Claude basics, setup, prompting patterns, projects, skills, Claude Code, API basics, advanced best practices |
+| **Learn Claude** | 8 | Claude basics, setup, prompting patterns, projects, skills, Claude Code, API basics, advanced best practices |
 
 The platform also includes a blog and reusable prompt templates. Lessons use interactive before/after examples, token savings metrics, callouts, and comparison tables.
 
@@ -49,7 +49,7 @@ Open [http://localhost:3000](http://localhost:3000).
 │   ├── advanced/                    # Advanced module index
 │   ├── practical-applications/      # Practical Applications module index
 │   ├── integration/                 # Integration module index
-│   ├── claude-learn/                # Claude Learn index and lesson route
+│   ├── claude-learn/                # Learn Claude index and lesson route
 │   ├── blog/                        # Blog index and post route
 │   ├── templates/                   # Prompt template gallery
 │   ├── about/ contact/ privacy/ terms/
@@ -92,7 +92,7 @@ relatedModules: []
 ---
 ```
 
-Claude Learn lessons also support optional fields used by its learning-path UI: `level`, `time`, `tags`, `format`, `summary`, and `cta`.
+Learn Claude lessons also support optional fields used by its lesson UI: `level`, `time`, `tags`, `format`, `summary`, and `cta`.
 
 Blog posts live in `content/blog/*.mdx` and use `title`, `description`, `date`, `tags`, `author`, and `readingTime` frontmatter.
 
@@ -117,8 +117,8 @@ Standard MDX elements (`h2`, `h3`, `p`, lists, tables, code, blockquote) are sty
 - `/advanced` — Advanced index
 - `/practical-applications` — Practical Applications index
 - `/integration` — Integration index
-- `/claude-learn` — Claude Learn index
-- `/claude-learn/[slug]` — Claude Learn lesson detail
+- `/claude-learn` — Learn Claude index
+- `/claude-learn/[slug]` — Learn Claude lesson detail
 - `/[category]/[slug]` — Generic lesson detail
 - `/blog` — Blog index with tag filter
 - `/blog/[slug]` — Blog post detail
